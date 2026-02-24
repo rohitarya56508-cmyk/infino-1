@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+                /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: white;
+           
+        }
+
+        /* ===== OFFER CARD ===== */
+      .offer-card {
+        position: fixed;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #ff8a00;
+        color: #fff;
+        width: 130px;
+        padding: 18px;
+        border-radius: 12px 0 0 12px;
+        box-shadow: -5px 10px 25px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+      }
+
+      .offer-icon {
+        width: 42px;
+        height: 42px;
+        background: #fff;
+        color: #ff8a00;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+
+      .offer-card h3 {
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+
+      .offer-card p {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .offer-arrow {
+        margin-top: 15px;
+        font-size: 22px;
+      }
+
+        .fixed-offer {
+            position: fixed;
+            right: 0;
+            top: 35%;
+            background: orange;
+            color: white;
+            width: 120px;
+            padding: 18px 14px;
+            border-radius: 18px 0 0 18px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            line-height: 1.4;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            z-index: 9999;
+            cursor: pointer;
+        }
+
+        /* ICON */
+        .offer-icon {
+            background: white;
+            color: orange;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin: auto;
+            margin-bottom: 12px;
+        }
+
+        /* TEXT */
+        .offer-text {
+            font-size: 14px;
+        }
+
+        /* ARROW */
+        .offer-arrow {
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 18px;
+            padding: 6px 30px;
+            font-size: 14px;
+            background: black;
+            color: orange;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: black;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            height: 72px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: orange;
+        }
+
+        /* NAV MENU */
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-links li {
+            position: relative;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-links li a{
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+
+        /* ARROW */
+        .nav-links li .nav-arrow {
+            font-size: 12px;
+            margin-left: 4px;
+            transition: 0.3s;
+        }
+
+        /* DROPDOWN */
+        /* MEGA MENU */
+        .mega-menu {
+            position: absolute;
+            top: 18px;
+            left: 0;
+            width: 1000px;
+            background: #1b1b1b;
+            padding: 30px;
+            border-radius: 14px;
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .mega:hover .mega-menu {
+            display: grid;
+        }
+
+        .mega-column h4 {
+            color: orange;
+            font-size: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mega-column a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .mega-column a:hover {
+            color: orange;
+            transform: translateX(6px);
+        }
+
+        .dropdown-menu a {
+            text-decoration: none;
+            color: white;
+            padding: 12px 16px;
+            display: block;
+            transition: 0.3s;
+        }
+
+
+        /* SMALL MEGA MENU (DATA & AI) */
+        .mega-menu.small {
+            width: 720px;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* SECURITY DROPDOWN */
+        .mega-menu.Security {
+            width: 300px;
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        /* INDUSTRIES MEGA MENU */
+        .industries-menu {
+            position: absolute;
+            top: 18px;
+            left: -236px;
+            ;
+
+            background: #1b1b1b;
+            gap: 22px;
+            padding: 28px;
+            border-radius: 14px;
+            display: none;
+            grid-template-columns: repeat(5, 1fr);
+
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .industries-menu a {
+            display: block;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .industries-menu i {
+            font-size: 16px;
+        }
+
+        .industries-menu a:hover {
+            color: orange;
+            transform: translateX(6px);
+        }
+
+        /* SHOW DROPDOWN */
+
+        .mega-menu.On-Demand {
+            width: 200px;
+            grid-template-columns: repeat(1, 1fr);
+
+        }
+
+        .nav-links li:hover .nav-arrow {
+            transform: rotate(180deg);
+        }
+        
+
+        .mega-menu.Technologies {
+            position: absolute;
+            top: 18px;
+            left: -536px;
+            ;
+
+            background: #1b1b1b;
+            gap: 22px;
+            padding: 28px;
+            border-radius: 14px;
+            display: none;
+            grid-template-columns: repeat(5, 1fr);
+
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+
+        }
+
+        /* CONTACT BUTTON */
+        /* .contact-btn {
+            background: orange;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        } */
+
+        #cont{
+            background: orange;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            display: inline-flex;   /* MAIN FIX */
+            align-items: center;
+            justify-content: center;
+            height: 42px;
+        }
+
+
+
+       
+    </style>
+</head>
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <span>IND <span style="color: white;">+91 76900 44222</span></span>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <div class="logo">
+            <img src="./images/Untitled design (7).png" alt="" width="60px">
+        </div>
+        <div class="small logo">
+          <h3>Infino</h3>
+        </div>
+
+        <ul class="nav-links">
+
+            <li class="mega">
+                Services <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu">
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Design & Development</h4>
+                        <a href="#">Website Development</a>
+                        <a href="./Mobile.html">Mobile App Development</a>
+                        <a href="./E-Commerce.html">E-commerce Development</a>
+                        <a href="#">Software Development</a>
+                        <a href="#">Game Development</a>
+                        <a href="./Bespoke-Development.html">Bespoke Development</a>
+                        <a href="./API-Development.html">API Development</a>
+                        <a href="./Custom-Software-Integration.html">Custom Software Integration</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cogs"></i> Enterprise Services</h4>
+                        <a href="./CRM-Solutions.html">CRM Solutions</a>
+                        <a href="./cloud-solution.html">Cloud Solutions</a>
+                        <a href="./IoT-Solutions.html">IoT Solutions</a>
+                        <a href="./Data-Engineering.html">Data Engineering</a>
+                        <a href="#">AI / ML</a>
+                        <a href="#">Salesforce</a>
+                        <a href="./HubSpot.html">HubSpot</a>
+                        <a href="#">Zoho</a>
+                        <a href="#">MS Dynamics</a>
+                        <a href="#">ServiceNow</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-headset"></i> Support Services</h4>
+                        <a href="./support-services.html"> Services</a>
+                        <a href="./Hosting.html">Hosting</a>
+                        <a href="./Server-Support.html">Server Support</a>
+                        <a href="#">Development Support</a>
+                        <a href="./Staff-Augmentation.html">Staff Augmentation</a>
+                        <a href="./digital-fulfilment.html">Digital Fulfillment</a>
+                        <a href="./itsupportsearvices.html">IT Support Services</a>
+                        <a href="#">DevOps</a>
+                        <a href="#">QA & Testing</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-bullhorn"></i> Digital Marketing</h4>
+                        <a href="#">Search Engine Optimization</a>
+                        <a href="#">Social Media Marketing</a>
+                        <a href="#">Pay Per Click</a>
+                        <a href="#">ORM</a>
+                        <a href="#">Performance Optimization</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Cloud <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="./Aws.html">AWS</a>
+                        <a href="#">Azure</a>
+                        <a href="#">Google Cloud</a>
+                        <a href="#">DevOps</a>
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="mega">
+                Data & AI <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu small">
+
+                    <!-- DATA COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> Data</h4>
+
+                        <a href="#">Strategy Consulting</a>
+                        <a href="#">Processing</a>
+                        <a href="#">Governance Solution</a>
+                        <a href="#">Storage Solution</a>
+                        <a href="#">Quality Management</a>
+                        <a href="#">Modelling Design</a>
+                        <a href="#">Architecture</a>
+                        <a href="#">Analytics & Visualization</a>
+                        <a href="#">Cloud Data Migration</a>
+                    </div>
+
+                    <!-- AI COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-microchip"></i> AI</h4>
+
+                        <a href="#">Custom AI Development</a>
+                        <a href="#">AI Consulting Strategy</a>
+                        <a href="#">AI Business Intelligence</a>
+                        <a href="#">Large Language Models Solutions</a>
+                        <a href="#">AI Personalized Customer Experience</a>
+                        <a href="#">Blockchain</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Security <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu Security  ">
+                    <div class="mega-column">
+                        <a href="#">PKI (Public Key Infrastructure)</a>
+                        <a href="#">Web Application Security</a>
+                        <a href="#">Mobile Application Services</a>
+                        <a href="#">API Security</a>
+                        <a href="#">Cloud Security Services</a>
+                        <a href="#">Network Penetration Testing</a>
+                    </div>
+            </li>
+
+            <li class="mega">
+                Industries <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu industries-menu">
+
+                    <a href="#"><i class="fa fa-plane"></i> Travel & Hospitality</a>
+                    <a href="#"><i class="fa fa-home"></i> Mortgage & Lending</a>
+                    <a href="#"><i class="fa fa-money-bill"></i> Finance</a>
+                    <a href="#"><i class="fa fa-graduation-cap"></i> E-Learning & Education</a>
+                    <a href="#"><i class="fa fa-building"></i> Real Estate</a>
+
+                    <a href="#"><i class="fa fa-film"></i> Media & Entertainment</a>
+                    <a href="#"><i class="fa fa-coffee"></i> Food & Beverage</a>
+                    <a href="#"><i class="fa fa-university"></i> Banking & Payment</a>
+                    <a href="#"><i class="fa fa-tint"></i> Oil & Gas</a>
+                    <a href="#"><i class="fa fa-heart"></i> Healthcare</a>
+
+                    <a href="#"><i class="fa fa-truck"></i> Logistics</a>
+                    <a href="#"><i class="fa fa-car"></i> Automotive</a>
+                    <a href="#"><i class="fa fa-plane-departure"></i> Aviation</a>
+                    <a href="#"><i class="fa fa-book"></i> Publishing</a>
+                    <a href="#"><i class="fa fa-shopping-cart"></i> Retail / FMCG</a>
+
+                    <a href="#"><i class="fa fa-bolt"></i> Energy & Utilities</a>
+                    <a href="#"><i class="fa fa-futbol"></i> Sports</a>
+                    <a href="#"><i class="fa fa-industry"></i> Construction</a>
+                    <a href="#"><i class="fa fa-coins"></i> Fintech</a>
+
+                </div>
+            </li>
+
+
+            <li class="mega">
+                On-Demand Developer <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Hire React Dev</a>
+                        <a href="#">Hire Node Dev</a>
+                        <a href="#">Hire Python Dev</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="mega">
+                Technologies <i class="fa fa-chevron-down .nav-arrow"></i></a>
+
+                <div class="mega-menu Technologies">
+
+
+                    <!-- Mobile Apps -->
+                    <div class="mega-column   ">
+                        <h4><i class="fa fa-mobile-screen"></i> Mobile Apps</h4>
+                        <a href="#"><i class="fa-brands fa-android"></i> Android</a>
+                        <a href="#"><i class="fa-brands fa-react"></i> React Native</a>
+                        <a href="#"><i class="fa-brands fa-apple"></i> iOS</a>
+                        <a href="#"><i class="fa-solid fa-code"></i> Flutter</a>
+                        <a href="#"><i class="fa-brands fa-swift"></i> Swift</a>
+                        <a href="#"><i class="fa-solid fa-k"></i> Kotlin</a>
+                        <a href="#"><i class="fa-solid fa-x"></i> Xamarin</a>
+                    </div>
+
+                    <!-- Ecommerce -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cart-shopping"></i> Ecommerce</h4>
+                        <a href="#"><i class="fa-brands fa-shopify"></i> Shopify</a>
+                        <a href="#"><i class="fa fa-store"></i> WooCommerce</a>
+                        <a href="#"><i class="fa-brands fa-magento"></i> Magento</a>
+                        <a href="#"><i class="fa-solid fa-bag-shopping"></i> BigCommerce</a>
+                        <a href="#"><i class="fa-solid fa-store"></i> Adobe Commerce</a>
+                        <a href="#"><i class="fa-solid fa-cart-plus"></i> Symphony</a>
+                    </div>
+
+                    <!-- CMS -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> CMS</h4>
+                        <a href="#"><i class="fa-brands fa-wordpress"></i> WordPress</a>
+                        <a href="#"><i class="fa fa-cube"></i> Drupal</a>
+                        <a href="#"><i class="fa fa-file"></i> Joomla</a>
+                        <a href="#"><i class="fa fa-database"></i> Sitecore</a>
+                        <a href="#"><i class="fa fa-server"></i> Umbraco</a>
+                        <a href="#"><i class="fa fa-building"></i> SharePoint</a>
+                        <a href="#"><i class="fa fa-cloud"></i> Pantheon</a>
+                        <a href="#"><i class="fa fa-code"></i> AEM Development</a>
+                    </div>
+
+                    <!-- Custom Development -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Custom Development</h4>
+                        <a href="#"><i class="fa-brands fa-php"></i> PHP</a>
+                        <a href="#"><i class="fa-brands fa-laravel"></i> Laravel</a>
+                        <a href="#"><i class="fa-brands fa-node-js"></i> NodeJS</a>
+                        <a href="#"><i class="fa-brands fa-python"></i> Python</a>
+                        <a href="#"><i class="fa-brands fa-js"></i> JavaScript</a>
+                        <a href="#"><i class="fa-brands fa-java"></i> Java</a>
+                        <a href="#"><i class="fa-solid fa-c"></i> C#</a>
+                        <a href="#"><i class="fa-solid fa-terminal"></i> Spring</a>
+                        <a href="#"><i class="fa-solid fa-code-branch"></i> ROR</a>
+                    </div>
+
+                    <!-- Full Stack -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Full Stack</h4>
+                        <a href="#">MEAN</a>
+                        <a href="#">MERN</a>
+                        <a href="#">Full Stack</a>
+                    </div>
+
+                    <!-- CRM -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> CRM</h4>
+                        <a href="#"><i class="fa fa-cloud"></i> ServiceNow</a>
+                        <a href="#"><i class="fa fa-building"></i> Odoo</a>
+                        <a href="#"><i class="fa-brands fa-salesforce"></i> Salesforce</a>
+                    </div>
+
+                    <!-- Games -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-gamepad"></i> Games</h4>
+                        <a href="#">Unity</a>
+                        <a href="#">Unreal</a>
+                        <a href="#">Maya</a>
+                    </div>
+
+                    <!-- Cloud -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cloud"></i> Cloud</h4>
+                        <a href="#"><i class="fa-brands fa-aws"></i> AWS</a>
+                        <a href="#"><i class="fa-brands fa-microsoft"></i> Azure</a>
+                        <a href="#"><i class="fa-brands fa-google"></i> Google Cloud</a>
+                        <a href="#"><i class="fa-solid fa-gears"></i> DevOps</a>
+                    </div>
+
+                    <!-- Other -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Other</h4>
+                        <a href="#">Golang</a>
+                        <a href="#">AR / VR</a>
+                    </div>
+
+                </div>
+
+            </li>
+
+            <li class="mega">
+                Success Stories <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Case Studies</a>
+                        <a href="#">Testimonials</a>
+                    </div>
+                </div>
+
+            </li>
+
+        </ul>
+
+        <div class="nav-actions">
+            <a href="./contact-us-page.html" id="cont" type="button">Contact Us</a>
+            <div class="hamburger" onclick="this.classList.toggle('open'); document.querySelector('.nav-links').classList.toggle('active')">
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         /* --footer code-- */
+.ds-footer {
+  background: #000;
+  color: white;
+  padding: 80px 8%;
+  font-family: Arial, sans-serif;
+}
+
+/* NEWSLETTER */
+.ds-newsletter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.ds-left h2 {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: white;
+}
+
+/* SUBSCRIBE */
+.ds-subscribe {
+  display: flex;
+  gap: 10px;
+}
+
+.ds-subscribe input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  border-radius: 4px;
+}
+
+.ds-subscribe button {
+  background: orange;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.ds-subscribe button:hover {
+  background: rgb(148, 97, 2);
+}
+
+.sub-msg {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+
+/* CHECKBOX */
+.ds-checkbox {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: #bbb;
+ 
+}
+
+.ds-checkbox a {
+  color: orange;
+}
+
+/* DIVIDER */
+.ds-divider {
+  margin: 50px 0;
+  border-top: 1px solid #222;
+}
+
+/* GRID */
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 48px;
+}
+
+/* OFFICE BLOCK */
+.ds-office h3 {
+  color: orange;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.ds-office p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ds-office span {
+  display: block;
+  margin-top: 10px;
+  color: orange;
+  font-weight: bold;
+}
+
+/* INDIA HIGHLIGHT PANEL */
+.ds-india h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: white;
+}
+
+.ds-india p {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ds-india span {
+  color: orange;
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.ds-india h4 {
+  margin-top: 22px;
+  color: white;
+}
+.site-footer {
+  background: #000;
+  color: #aaa;
+  padding: 20px 60px 30px;
+}
+
+
+.footer-top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.social-icons a {
+  color: #fff;
+  margin-left: 18px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #1da1f2;
+}
+
+.site-footer hr {
+  border: none;
+  border-top: 1px solid #333;
+  margin: 18px 0 25px;
+}
+
+.footer-content {
+    margin-bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.footer-left {
+  max-width: 65%;
+}
+
+.footer-links {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #ddd;
+  text-decoration: none;
+  margin: 0 6px;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-left p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 6px;
+  color: #888;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-right img {
+  height: 50px;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+
+
+
+@media (max-width: 768px) {
+  .ds-newsletter,
+  .footer-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-left {
+    max-width: 100%;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <!-- main footer -->
+   <footer class="ds-footer">
+
+  <!-- NEWSLETTER -->
+  <div class="ds-newsletter">
+    <div class="ds-left">
+      <h2>Get insights from<br>the experts</h2>
+    </div>
+
+    <div class="ds-subscribe">
+      <input type="email" id="emailInput" placeholder="Enter your mail id" required>
+      <button type="button" id="subscribeBtn">Subscribe ✉</button>
+    </div>
+    <p id="msg" class="sub-msg"></p>
+
+
+      <label class="ds-checkbox">
+        <input type="checkbox" style="width: 17px; height: 17px;">
+        I agree to receive promotional emails.
+        <a href="#">Privacy Policy</a>
+      </label>
+    </div>
+  </div>
+
+  <div class="ds-divider"></div>
+
+  <!-- OFFICES -->
+  <div class="ds-grid">
+
+    <div class="ds-office">
+      <span>support@infinoappdevelopment.com</span>
+    </div>
+
+    
+
+    <div class="ds-india">
+      <h2>PRATAP NAGAR, JAIPUR</h2>
+      <p>Rajasthan , INDIA</p>
+      <span>+91 76900 44222</span>
+      <h4>Job & Internship</h4>
+      
+    </div>
+
+  </div>
+
+
+<!-- BOTTOM FOOTER -->
+<div class="site-footer">
+
+  <div class="footer-top">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-content">
+
+    <div class="footer-left">
+      <div class="footer-links">
+        <a href="#">Terms</a> |
+        <a href="#">Privacy</a> |
+        <a href="#">Conditions</a>
+      </div>
+
+      <p>Registered in England & Wales No.: 04381390</p>
+      <p>Dotsquares® is a registered trademark.</p>
+    </div>
+
+    <div class="footer-right">
+      <img src="https://via.placeholder.com/120x60?text=ISO" alt="">
+      <img src="https://via.placeholder.com/120x60?text=Secure" alt="">
+    </div>
+
+  </div>
+</div>
+</footer>
+</body>
+</html>

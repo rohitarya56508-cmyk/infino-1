@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Services | Tech Company</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .6)),
+                url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d') center/cover;
+            color: #fff;
+            padding: 100px 10%;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #ff7a00;
+        }
+
+        .hero p {
+            margin-top: 15px;
+            max-width: 600px;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            background: #000;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .tabs a {
+            color: #fff;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .tabs a:hover {
+            color: #ff7a00;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            display: flex;
+            /* flex-wrap: wrap; */
+            /* padding: 80px 10%; */
+            background: #c4c2c2;
+        }
+
+        .section:nth-child(even) {
+            background: #ff7a00;
+        }
+
+        .text {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .text h2 {
+            color: #ff7a00;
+            margin-bottom: 15px;
+        }
+
+        .text p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ff7a00;
+            color: #fff;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .image {
+            flex: 1;
+        }
+
+        .image img {
+            width: 100%;
+            /* border-radius: 10px; */
+            height: 500px;
+        }
+
+        /* ===== BLACK SECTION ===== */
+        .black {
+            background: #000;
+            color: #fff;
+            padding: 70px 10%;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .black h2 {
+            color: #ff7a00;
+        }
+
+        .list {
+            margin-top: 20px;
+        }
+
+        .list li {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        /* ===== TESTIMONIAL ===== */
+        .testimonial {
+            padding: 70px 10%;
+            background: #fff;
+            text-align: center;
+        }
+
+        .testimonial p {
+            max-width: 800px;
+            margin: auto;
+            font-style: italic;
+        }
+
+      
+    </style>
+</head>
+
+<body>
+
+
+     <!-- TOP BAR -->
+    <div class="top-bar">
+        <span>IND <span style="color: white;">+91 76900 44222</span></span>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <div class="logo">
+            <img src="C:\Users\Admin\Downloads\Untitled_design__8_-removebg-preview.png" alt="" width="60px">
+        </div>
+        <div class="small logo">
+          <h3>Infino</h3>
+        </div>
+
+        <ul class="nav-links">
+
+            <li class="mega">
+                Services <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu">
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Design & Development</h4>
+                        <a href="#">Website Development</a>
+                        <a href="./Mobile.html">Mobile App Development</a>
+                        <a href="./E-Commerce.html">E-commerce Development</a>
+                        <a href="#">Software Development</a>
+                        <a href="#">Game Development</a>
+                        <a href="./Bespoke-Development.html">Bespoke Development</a>
+                        <a href="./API-Development.html">API Development</a>
+                        <a href="./Custom-Software-Integration.html">Custom Software Integration</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cogs"></i> Enterprise Services</h4>
+                        <a href="./CRM-Solutions.html">CRM Solutions</a>
+                        <a href="./cloud-solution.html">Cloud Solutions</a>
+                        <a href="./IoT-Solutions.html">IoT Solutions</a>
+                        <a href="./Data-Engineering.html">Data Engineering</a>
+                        <a href="#">AI / ML</a>
+                        <a href="#">Salesforce</a>
+                        <a href="./HubSpot.html">HubSpot</a>
+                        <a href="#">Zoho</a>
+                        <a href="#">MS Dynamics</a>
+                        <a href="#">ServiceNow</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-headset"></i> Support Services</h4>
+                        <a href="./support-services.html"> Services</a>
+                        <a href="./Hosting.html">Hosting</a>
+                        <a href="./Server-Support.html">Server Support</a>
+                        <a href="#">Development Support</a>
+                        <a href="./Staff-Augmentation.html">Staff Augmentation</a>
+                        <a href="./digital-fulfilment.html">Digital Fulfillment</a>
+                        <a href="./itsupportsearvices.html">IT Support Services</a>
+                        <a href="#">DevOps</a>
+                        <a href="#">QA & Testing</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-bullhorn"></i> Digital Marketing</h4>
+                        <a href="#">Search Engine Optimization</a>
+                        <a href="#">Social Media Marketing</a>
+                        <a href="#">Pay Per Click</a>
+                        <a href="#">ORM</a>
+                        <a href="#">Performance Optimization</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Cloud <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="./Aws.html">AWS</a>
+                        <a href="#">Azure</a>
+                        <a href="#">Google Cloud</a>
+                        <a href="#">DevOps</a>
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="mega">
+                Data & AI <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu small">
+
+                    <!-- DATA COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> Data</h4>
+
+                        <a href="#">Strategy Consulting</a>
+                        <a href="#">Processing</a>
+                        <a href="#">Governance Solution</a>
+                        <a href="#">Storage Solution</a>
+                        <a href="#">Quality Management</a>
+                        <a href="#">Modelling Design</a>
+                        <a href="#">Architecture</a>
+                        <a href="#">Analytics & Visualization</a>
+                        <a href="#">Cloud Data Migration</a>
+                    </div>
+
+                    <!-- AI COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-microchip"></i> AI</h4>
+
+                        <a href="#">Custom AI Development</a>
+                        <a href="#">AI Consulting Strategy</a>
+                        <a href="#">AI Business Intelligence</a>
+                        <a href="#">Large Language Models Solutions</a>
+                        <a href="#">AI Personalized Customer Experience</a>
+                        <a href="#">Blockchain</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Security <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu Security  ">
+                    <div class="mega-column">
+                        <a href="#">PKI (Public Key Infrastructure)</a>
+                        <a href="#">Web Application Security</a>
+                        <a href="#">Mobile Application Services</a>
+                        <a href="#">API Security</a>
+                        <a href="#">Cloud Security Services</a>
+                        <a href="#">Network Penetration Testing</a>
+                    </div>
+            </li>
+
+            <li class="mega">
+                Industries <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu industries-menu">
+
+                    <a href="#"><i class="fa fa-plane"></i> Travel & Hospitality</a>
+                    <a href="#"><i class="fa fa-home"></i> Mortgage & Lending</a>
+                    <a href="#"><i class="fa fa-money-bill"></i> Finance</a>
+                    <a href="#"><i class="fa fa-graduation-cap"></i> E-Learning & Education</a>
+                    <a href="#"><i class="fa fa-building"></i> Real Estate</a>
+
+                    <a href="#"><i class="fa fa-film"></i> Media & Entertainment</a>
+                    <a href="#"><i class="fa fa-coffee"></i> Food & Beverage</a>
+                    <a href="#"><i class="fa fa-university"></i> Banking & Payment</a>
+                    <a href="#"><i class="fa fa-tint"></i> Oil & Gas</a>
+                    <a href="#"><i class="fa fa-heart"></i> Healthcare</a>
+
+                    <a href="#"><i class="fa fa-truck"></i> Logistics</a>
+                    <a href="#"><i class="fa fa-car"></i> Automotive</a>
+                    <a href="#"><i class="fa fa-plane-departure"></i> Aviation</a>
+                    <a href="#"><i class="fa fa-book"></i> Publishing</a>
+                    <a href="#"><i class="fa fa-shopping-cart"></i> Retail / FMCG</a>
+
+                    <a href="#"><i class="fa fa-bolt"></i> Energy & Utilities</a>
+                    <a href="#"><i class="fa fa-futbol"></i> Sports</a>
+                    <a href="#"><i class="fa fa-industry"></i> Construction</a>
+                    <a href="#"><i class="fa fa-coins"></i> Fintech</a>
+
+                </div>
+            </li>
+
+
+            <li class="mega">
+                On-Demand Developer <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Hire React Dev</a>
+                        <a href="#">Hire Node Dev</a>
+                        <a href="#">Hire Python Dev</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="mega">
+                Technologies <i class="fa fa-chevron-down .nav-arrow"></i></a>
+
+                <div class="mega-menu Technologies">
+
+
+                    <!-- Mobile Apps -->
+                    <div class="mega-column   ">
+                        <h4><i class="fa fa-mobile-screen"></i> Mobile Apps</h4>
+                        <a href="#"><i class="fa-brands fa-android"></i> Android</a>
+                        <a href="#"><i class="fa-brands fa-react"></i> React Native</a>
+                        <a href="#"><i class="fa-brands fa-apple"></i> iOS</a>
+                        <a href="#"><i class="fa-solid fa-code"></i> Flutter</a>
+                        <a href="#"><i class="fa-brands fa-swift"></i> Swift</a>
+                        <a href="#"><i class="fa-solid fa-k"></i> Kotlin</a>
+                        <a href="#"><i class="fa-solid fa-x"></i> Xamarin</a>
+                    </div>
+
+                    <!-- Ecommerce -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cart-shopping"></i> Ecommerce</h4>
+                        <a href="#"><i class="fa-brands fa-shopify"></i> Shopify</a>
+                        <a href="#"><i class="fa fa-store"></i> WooCommerce</a>
+                        <a href="#"><i class="fa-brands fa-magento"></i> Magento</a>
+                        <a href="#"><i class="fa-solid fa-bag-shopping"></i> BigCommerce</a>
+                        <a href="#"><i class="fa-solid fa-store"></i> Adobe Commerce</a>
+                        <a href="#"><i class="fa-solid fa-cart-plus"></i> Symphony</a>
+                    </div>
+
+                    <!-- CMS -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> CMS</h4>
+                        <a href="#"><i class="fa-brands fa-wordpress"></i> WordPress</a>
+                        <a href="#"><i class="fa fa-cube"></i> Drupal</a>
+                        <a href="#"><i class="fa fa-file"></i> Joomla</a>
+                        <a href="#"><i class="fa fa-database"></i> Sitecore</a>
+                        <a href="#"><i class="fa fa-server"></i> Umbraco</a>
+                        <a href="#"><i class="fa fa-building"></i> SharePoint</a>
+                        <a href="#"><i class="fa fa-cloud"></i> Pantheon</a>
+                        <a href="#"><i class="fa fa-code"></i> AEM Development</a>
+                    </div>
+
+                    <!-- Custom Development -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Custom Development</h4>
+                        <a href="#"><i class="fa-brands fa-php"></i> PHP</a>
+                        <a href="#"><i class="fa-brands fa-laravel"></i> Laravel</a>
+                        <a href="#"><i class="fa-brands fa-node-js"></i> NodeJS</a>
+                        <a href="#"><i class="fa-brands fa-python"></i> Python</a>
+                        <a href="#"><i class="fa-brands fa-js"></i> JavaScript</a>
+                        <a href="#"><i class="fa-brands fa-java"></i> Java</a>
+                        <a href="#"><i class="fa-solid fa-c"></i> C#</a>
+                        <a href="#"><i class="fa-solid fa-terminal"></i> Spring</a>
+                        <a href="#"><i class="fa-solid fa-code-branch"></i> ROR</a>
+                    </div>
+
+                    <!-- Full Stack -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Full Stack</h4>
+                        <a href="#">MEAN</a>
+                        <a href="#">MERN</a>
+                        <a href="#">Full Stack</a>
+                    </div>
+
+                    <!-- CRM -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> CRM</h4>
+                        <a href="#"><i class="fa fa-cloud"></i> ServiceNow</a>
+                        <a href="#"><i class="fa fa-building"></i> Odoo</a>
+                        <a href="#"><i class="fa-brands fa-salesforce"></i> Salesforce</a>
+                    </div>
+
+                    <!-- Games -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-gamepad"></i> Games</h4>
+                        <a href="#">Unity</a>
+                        <a href="#">Unreal</a>
+                        <a href="#">Maya</a>
+                    </div>
+
+                    <!-- Cloud -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cloud"></i> Cloud</h4>
+                        <a href="#"><i class="fa-brands fa-aws"></i> AWS</a>
+                        <a href="#"><i class="fa-brands fa-microsoft"></i> Azure</a>
+                        <a href="#"><i class="fa-brands fa-google"></i> Google Cloud</a>
+                        <a href="#"><i class="fa-solid fa-gears"></i> DevOps</a>
+                    </div>
+
+                    <!-- Other -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Other</h4>
+                        <a href="#">Golang</a>
+                        <a href="#">AR / VR</a>
+                    </div>
+
+                </div>
+
+            </li>
+
+            <li class="mega">
+                Success Stories <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Case Studies</a>
+                        <a href="#">Testimonials</a>
+                    </div>
+                </div>
+
+            </li>
+
+        </ul>
+
+        <a href="./contact-us-page.html" id="cont" type="button">Contact Us</a>
+
+    </div>
+
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Support Services</h1>
+        <p>In today's digital business environment, staying updated is crucial. Our expert team provides services that
+            save you both time and money.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <a href="#">Development</a>
+        <a href="#">Hosting</a>
+        <a href="#">Server Support</a>
+        <a href="#">Team Augmentation</a>
+    </div>
+
+    <!-- DEVELOPMENT -->
+    <div class="section">
+        <div class="text">
+            <h2>Ad-hoc Development Support</h2>
+            <p>
+                Our dedicated development team provides you with continuous support and reliability.
+                Even after project completion, we assist with maintenance, updates, and new features.
+                We strive to build long term relationships and will always be here to help. From on-going updates and
+                continued development, to support on the day-to-day maintenance tasks and issues that we all face in the
+                digital arena. Our ad-hoc development 'buckets' mean that you can still retain our knowledge and
+                expertise after your initial project has been completed. We are committed from the outset to provide you
+                with the support that you need, for as long as you need it, and without the need to be tied in to a
+                long-term contract
+            </p>
+            <a href="#" class="btn">Read More</a>
+        </div>
+        <div class="image">
+            <img src="https://www.dotsquares.com/assets/it_maintenance.webp" alt="IT Maintenance Team at work">
+        </div>
+    </div>
+
+    <!-- HOSTING -->
+    <div class="section">
+        <div class="image">
+            <img src="https://www.dotsquares.com/assets/service-images/managed-hosting.webp" alt="Illustration of managed hosting services">
+        </div>
+        <div class="text">
+            <h2>Managed Hosting</h2>
+            <p>
+                Providing expert hosting solutions since 2002.
+                We offer 24x7 monitoring, security, and high-performance servers.
+                Our reliable, fully managed hosting services are there so that you can sit back and relax in the
+                knowledge that everything is being looked after 24/7 by our experienced team - we've got you're back. We
+                have access to high-performing hosting platforms around the world and can tailor a solution that fits
+                your specific business needs. We will take into account factors such as speed, reliability and security
+                in selecting the best packages for you. We can provide peace of mind and allow you to focus on what's
+                important, your business.
+            </p>
+            <a href="#" class="btn">Read More</a>
+        </div>
+    </div>
+
+    <!-- SERVER SUPPORT -->
+    <div class="section">
+        <div class="text">
+            <h2>Server Support</h2>
+            <p>
+                Remote server management and IT support.
+                We provide 24x7x365 monitoring, troubleshooting, and cloud services.
+                Tailored specifically to your needs. Our server support can expand your services and maximize your
+                returns on IT investment. We integrate with your IT teams and work seamlessly to provide 24x7x365
+                support to your applications, tools and infrastructure. We offer a comprehensive range of managed
+                services, technical IT support and cloud computing services, around the clock. Our flexible packaging
+                allows you to select multiple services or just one, depending on your particular requirements. Our IT
+                support services will help you achieve your business goals in the most efficient way.
+            </p>
+            <a href="#" class="btn">Read More</a>
+        </div>
+        <div class="image">
+            <img src="https://www.dotsquares.com/assets/service-images/server-support.webp" alt="Server room with a technician working">
+        </div>
+    </div>
+
+    <!-- BLACK INFO -->
+    <div class="black">
+        <div style="flex:1">
+            <h2>One Company, All Digital Needs</h2>
+            <p>
+                When all your services are handled by a single company,
+                work becomes easier and stress-free.
+            </p>
+        </div>
+        <div style="flex:1">
+            <h2>Our Tech Support Services</h2>
+            <ul class="list">
+                <li>✔ Ad-hoc Development</li>
+                <li>✔ Server Management</li>
+                <li>✔ Emergency Support</li>
+                <li>✔ Network Troubleshooting</li>
+                <li>✔ Remote Installation</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- TESTIMONIAL -->
+    <div class="testimonial">
+        <p>
+            “The communication, technical knowledge, and responsiveness are excellent.
+            We received service that exceeded our expectations.”
+        </p>
+        <strong>— Client Review</strong>
+    </div>
+    <!-- main footer -->
+   <footer class="ds-footer">
+
+  <!-- NEWSLETTER -->
+  <div class="ds-newsletter">
+    <div class="ds-left">
+      <h2>Get insights from<br>the experts</h2>
+    </div>
+
+    <div class="ds-subscribe">
+      <input type="email" id="emailInput" placeholder="Enter your mail id" required>
+      <button type="button" id="subscribeBtn">Subscribe ✉</button>
+    </div>
+    <p id="msg" class="sub-msg"></p>
+
+
+      <label class="ds-checkbox">
+        <input type="checkbox" style="width: 17px; height: 17px;">
+        I agree to receive promotional emails.
+        <a href="#">Privacy Policy</a>
+      </label>
+    </div>
+  </div>
+
+  <div class="ds-divider"></div>
+
+  <!-- OFFICES -->
+  <div class="ds-grid">
+
+    <div class="ds-office">
+      <span>support@infinoappdevelopment.com</span>
+    </div>
+
+    
+
+    <div class="ds-india">
+      <h2>PRATAP NAGAR, JAIPUR</h2>
+      <p>Rajasthan , INDIA</p>
+      <span>+91 76900 44222</span>
+      <h4>Job & Internship</h4>
+      
+    </div>
+
+  </div>
+
+
+<!-- BOTTOM FOOTER -->
+<div class="site-footer">
+
+  <div class="footer-top">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-content">
+
+    <div class="footer-left">
+      <div class="footer-links">
+        <a href="#">Terms</a> |
+        <a href="#">Privacy</a> |
+        <a href="#">Conditions</a>
+      </div>
+
+      <p>Registered in England & Wales No.: 04381390</p>
+      <p>Dotsquares® is a registered trademark.</p>
+    </div>
+
+    <div class="footer-right">
+      <img src="https://via.placeholder.com/120x60?text=ISO" alt="">
+      <img src="https://via.placeholder.com/120x60?text=Secure" alt="">
+    </div>
+
+  </div>
+</div>
+</footer>
+
+</body>
+
+</html>

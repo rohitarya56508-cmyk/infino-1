@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/footer.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Custom Website Development Company</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #e4eff5;
+      color: #111;
+      line-height: 1.6;
+    }
+    /* body {
+      background: #fff;
+      color: #111;
+      line-height: 1.6;
+    } */
+
+    /* ====================== HEADER SECTION ====================== */
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #ff7a00;
+      margin-right: 6px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff7a00;
+    }
+
+    .contact-numbers {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.85rem;
+    }
+
+    .contact-numbers span {
+      color: #ff7a00;
+      font-weight: bold;
+    }
+
+    .right-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search-icon {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .contact-btn {
+      background: #ff7a00;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .contact-btn:hover {
+      background: #ff9900;
+    }
+
+    @media (max-width: 950px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 10px 0;
+      }
+
+      .contact-numbers {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ====================== LANDING SECTION ====================== */
+    .main-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      padding: 4rem;
+      flex-wrap: wrap;
+      background: #0b0b0b;
+      color: #fff;
+    }
+
+    .content {
+      flex: 1 1 55%;
+      padding-right: 2rem;
+    }
+
+    .tagline {
+      color: #ff7a00;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .features {
+      display: flex;
+      gap: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .features ul {
+      list-style: none;
+    }
+
+    .features li {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .ratings {
+      display: flex;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .ratings div {
+      background: #1a1a1a;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .stats div {
+      text-align: center;
+    }
+
+    .stats h2 {
+      color: #ff7a00;
+      font-size: 2.2rem;
+    }
+
+    .form-box {
+      flex: 1 1 35%;
+      background: #111;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 122, 0, 0.2);
+    }
+
+    .form-box h2 {
+      color: #ff7a00;
+      margin-bottom: 10px;
+    }
+
+    .form-box p {
+      font-size: 0.9rem;
+      color: #ccc;
+      margin-bottom: 1.5rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input,
+    textarea {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      background: #1e1e1e;
+      color: white;
+    }
+
+    button {
+      background: #ff7a00;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff9900;
+    }
+
+    .offer {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: #ff7a00;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .main-section {
+        flex-direction: column;
+        padding: 2rem;
+      }
+      .content,
+      .form-box {
+        width: 100%;
+      }
+      .features {
+        flex-direction: column;
+      }
+    }
+
+    /* ====================== PARTNERS ====================== */
+    .partners {
+      padding: 4rem 2rem;
+      background: #e5dff7;
+      text-align: center;
+    }
+
+    .partners h2 {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .partners h2 span {
+      color: #ff7a00;
+    }
+
+    .partner-logos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .partner-logos img {
+      width: 150px;
+      height: auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .partner-logos img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ====================== ACHIEVEMENTS ====================== */
+    .achievements {
+      padding: 4rem 2rem;
+      background: #fff;
+      text-align: center;
+    }
+
+    .achievements h4 {
+      color: #ff7a00;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .achievements h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .achievements p {
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    .awards {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .awards img {
+      width: 90px;
+      transition: transform 0.3s ease;
+    }
+
+    /* ====================== SERVICES ====================== */
+    .services-section {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .section-subtitle {
+      color: #ff7a00;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+    }
+
+    .service-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+      width: 330px;
+      text-align: left;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(255, 122, 0, 0.2);
+    }
+
+    .line {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(to right, #ff7a00, #ffd2a0);
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .tags span {
+      background: linear-gradient(to right, #ffe0c2, #fff);
+      border-radius: 30px;
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .arrow {
+      position: absolute;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      border: 2px solid #111;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .arrow:hover {
+      background: #ff7a00;
+      color: #fff;
+      border-color: #ff7a00;
+    }
+
+    /* ====================== RESPONSIVE ====================== */
+    @media (max-width: 1000px) {
+      .service-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* ===== UNIVERSAL CTA BANNER ===== */
+.universal-cta {
+  width: 100%;
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.cta-inner {
+  max-width: 1200px;
+  margin: auto;
+  background: #000;
+  color: #fff;
+  border-radius: 30px;
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+/* TEXT */
+.cta-text {
+  flex: 1 1 50%;
+}
+
+.cta-text h1 {
+  font-size: 2.2rem;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+.cta-text p {
+  font-size: 1rem;
+  color: #ccc;
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+/* BUTTON */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.9rem 1.8rem;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: #ff7a00;
+  border-color: #ff7a00;
+}
+
+/* IMAGE */
+.cta-visual {
+  flex: 1 1 40%;
+  text-align: right;
+}
+
+.cta-visual img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 45px rgba(0,0,0,0.6));
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .cta-inner {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .cta-visual {
+    text-align: center;
+  }
+}
+
+/* ===== BEYOND BASICS SECTION ===== */
+.beyond-basics {
+  width: 100%;
+  padding: 4rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.bb-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+/* SIDEBAR */
+.bb-sidebar {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bb-item {
+  padding: 1.2rem;
+  border-radius: 12px;
+  background: #f6f6f6;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.bb-item.active {
+  background: #000;
+  color: #fff;
+}
+
+.bb-item:hover {
+  background: #111;
+  color: #fff;
+}
+
+/* CONTENT */
+.bb-content {
+  flex: 1 1 420px;
+}
+
+.bb-topline {
+  color: #ff7a00;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.bb-content h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.bb-subtitle {
+  color: #ff7a00;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.5rem;
+}
+
+.bb-content h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.bb-desc {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.bb-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.bb-points span {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* IMAGE */
+.bb-image {
+  flex: 1 1 300px;
+  text-align: right;
+}
+
+.bb-image img {
+  max-width: 100%;
+  border-radius: 20px;
+  display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .bb-container {
+    flex-direction: column;
+  }
+
+  .bb-image {
+    text-align: center;
+  }
+
+  .bb-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== DOTSQUARES ADVANTAGES SECTION ===== */
+.ds-advantages {
+  width: 100%;
+  padding: 4.5rem 1.5rem;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.ds-container {
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+/* HEADINGS */
+.ds-topline {
+  color: #ff7a00;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.ds-heading {
+  font-size: 2.2rem;
+  margin-bottom: 3rem;
+}
+
+.ds-heading span {
+  color: #000;
+}
+
+/* CARDS */
+.ds-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.ds-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 2.2rem;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ds-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(255,122,0,0.18);
+}
+
+.ds-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.ds-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.8rem;
+}
+
+.ds-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* CTA */
+.ds-cta {
+  margin-top: 3.5rem;
+}
+
+.ds-btn {
+  display: inline-block;
+  background: #ff7a00;
+  color: #fff;
+  padding: 0.9rem 2.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.ds-btn:hover {
+  background: #e86900;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .ds-heading {
+    font-size: 1.8rem;
+  }
+
+  .ds-card {
+    text-align: center;
+  }
+}
+
+/* ===== CMS PLATFORMS SECTION ===== */
+.cms-platforms {
+  padding: 4.5rem 1.5rem;
+  background: #fff;
+}
+
+.cms-container {
+  max-width: 1250px;
+  margin: auto;
+  text-align: center;
+}
+
+.cms-topline {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: #ff7a00;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.cms-heading {
+  font-size: 2.3rem;
+  margin-bottom: 3.5rem;
+}
+
+/* GRID */
+.cms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.2rem;
+}
+
+/* CARD */
+.cms-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2.4rem 2rem 2.6rem;
+  text-align: left;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.cms-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 45px rgba(255,122,0,0.18);
+}
+
+/* ICON */
+.cms-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+/* BRAND COLORS */
+.wordpress { color: #21759b; }
+.drupal { color: #0678be; }
+.umbraco { color: #3544b1; }
+.sitecore { color: #e0262c; }
+.craft { color: #e5422b; }
+.acquia { color: #2c9ed8; }
+.joomla { color: #f44321; }
+.sharepoint { color: #038387; }
+
+.cms-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.cms-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+/* LINK */
+.cms-link {
+  font-weight: 600;
+  color: #ff7a00;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cms-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== TECHNOLOGY CARDS SECTION ===== */
+.tech-section {
+  padding: 4rem 1.5rem;
+  background: #fff;
+}
+
+.tech-container {
+  max-width: 1300px;
+  margin: auto;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.2rem;
+}
+
+/* CARD */
+.tech-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 3rem 2.2rem 2.8rem;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 45px rgba(255, 122, 0, 0.18);
+}
+
+/* ICON */
+.tech-icon {
+  position: absolute;
+  top: -32px;
+  left: 2rem;
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-icon img {
+  width: 34px;
+  height: auto;
+}
+
+/* TEXT */
+.tech-card h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.tech-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 1.8rem;
+}
+
+/* LINK */
+.tech-link {
+  font-weight: 600;
+  color: #ff7a00;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tech-link:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .tech-icon {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .tech-card {
+    text-align: center;
+    padding-top: 3.5rem;
+  }
+}
+
+
+.portfolio-section {
+  background: #000;
+  padding: 80px 20px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.portfolio-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.portfolio-header .tag {
+  color: #ff8c1a;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.portfolio-header h2 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.portfolio-header p {
+  color: #ccc;
+  font-size: 16px;
+}
+
+.portfolio-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.portfolio-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  color: #000;
+}
+
+.image-box {
+  background: #e5e5e5;
+  border-radius: 16px;
+  padding: 15px;
+}
+
+.image-box img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.badge {
+  display: inline-block;
+  background: #ff8c1a;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 20px 0 10px;
+}
+
+.portfolio-card h3 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #555;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.meta {
+  display: flex;
+  gap: 40px;
+}
+
+.meta span {
+  font-size: 12px;
+  color: #ff8c1a;
+  display: block;
+}
+
+.meta strong {
+  font-size: 14px;
+}
+
+
+.tech-section {
+  padding: 90px 20px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.tech-header {
+  max-width: 900px;
+  margin: 0 auto 50px;
+}
+
+.small-title {
+  color: #ff8c1a;
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.tech-header h2 {
+  font-size: 42px;
+  margin: 15px 0;
+  color: #000;
+}
+
+.tech-header p {
+  color: #555;
+  font-size: 16px;
+}
+
+/* Tabs */
+.tech-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 50px;
+  color: black;
+}
+
+.tab {
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  background: #f2f2f2;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  color: black;
+}
+
+.tab.active {
+  background: #000;
+  color: #fff;
+}
+
+.tab:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* Cards */
+.tech-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.tech-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+
+.tech-card img {
+  width: 36px;
+  height: auto;
+}
+
+.tech-card span {
+  font-weight: 600;
+  color: #000;
+}
+
+
+.why-choose-us {
+  background: #000;
+  padding: 80px 20px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.wcu-container {
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.wcu-tag {
+  color: #ff8c1a;
+  font-size: 14px;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 10px;
+
+}
+
+.wcu-title {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.wcu-subtitle {
+  font-size: 16px;
+  color: #cfcfcf;
+  max-width: 800px;
+  margin: 0 auto 50px;
+}
+
+.wcu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.wcu-card {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 30px;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wcu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(255, 140, 26, 0.2);
+}
+
+.wcu-icon {
+  font-size: 34px;
+  color: #ff8c1a;
+  margin-bottom: 15px;
+}
+
+.wcu-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.wcu-card p {
+  font-size: 14px;
+  color: #d1d1d1;
+  line-height: 1.6;
+}
+
+  /* Mobile Menu Styles */
+  .hamburger {
+      display: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+  }
+  .hamburger div {
+      width: 25px;
+      height: 3px;
+      background-color: white;
+  }
+
+  @media (max-width: 992px) {
+      .navbar {
+          padding: 15px 20px;
+          position: relative;
+      }
+      .hamburger {
+          display: flex;
+      }
+      .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background-color: black;
+          flex-direction: column;
+          padding: 20px 0;
+          z-index: 1000;
+      }
+      .nav-links.active {
+          display: flex;
+      }
+      .nav-links li {
+          width: 100%;
+          text-align: center;
+          padding: 10px 0;
+      }
+      .mega-menu, .industries-menu {
+          position: static;
+          width: 100%;
+          box-shadow: none;
+          background-color: #111;
+          grid-template-columns: 1fr;
+      }
+      .mega-menu.Technologies {
+          left: 0;
+      }
+  }
+
+
+
+
+
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+
+
+  
+  <!-- ================= REST OF YOUR PAGE =================
+  <section class="main-section">
+     (Your existing main-section and rest of HTML continues here...) 
+  </section> -->
+  <!-- TOP BAR -->
+    <div class="top-bar">
+        <span>IND <span style="color: white;">+91 76900 44222</span></span>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <div class="logo">
+            <img src="C:\Users\Admin\Downloads\Untitled_design__8_-removebg-preview.png" alt="" width="60px">
+        </div>
+        <div class="small logo">
+          <h3>Infino</h3>
+        </div>
+
+        <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+            <div></div><div></div><div></div>
+        </div>
+
+        <ul class="nav-links">
+
+            <li class="mega">
+                Services <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu">
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Design & Development</h4>
+                        <a href="#">Website Development</a>
+                        <a href="./Mobile.html">Mobile App Development</a>
+                        <a href="./E-Commerce.html">E-commerce Development</a>
+                        <a href="#">Software Development</a>
+                        <a href="#">Game Development</a>
+                        <a href="./Bespoke-Development.html">Bespoke Development</a>
+                        <a href="./API-Development.html">API Development</a>
+                        <a href="./Custom-Software-Integration.html">Custom Software Integration</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cogs"></i> Enterprise Services</h4>
+                        <a href="./CRM-Solutions.html">CRM Solutions</a>
+                        <a href="./cloud-solution.html">Cloud Solutions</a>
+                        <a href="./IoT-Solutions.html">IoT Solutions</a>
+                        <a href="./Data-Engineering.html">Data Engineering</a>
+                        <a href="#">AI / ML</a>
+                        <a href="#">Salesforce</a>
+                        <a href="./HubSpot.html">HubSpot</a>
+                        <a href="#">Zoho</a>
+                        <a href="#">MS Dynamics</a>
+                        <a href="#">ServiceNow</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-headset"></i> Support Services</h4>
+                        <a href="./support-services.html"> Services</a>
+                        <a href="./Hosting.html">Hosting</a>
+                        <a href="./Server-Support.html">Server Support</a>
+                        <a href="#">Development Support</a>
+                        <a href="./Staff-Augmentation.html">Staff Augmentation</a>
+                        <a href="./digital-fulfilment.html">Digital Fulfillment</a>
+                        <a href="./itsupportsearvices.html">IT Support Services</a>
+                        <a href="#">DevOps</a>
+                        <a href="#">QA & Testing</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-bullhorn"></i> Digital Marketing</h4>
+                        <a href="#">Search Engine Optimization</a>
+                        <a href="#">Social Media Marketing</a>
+                        <a href="#">Pay Per Click</a>
+                        <a href="#">ORM</a>
+                        <a href="#">Performance Optimization</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Cloud <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="./Aws.html">AWS</a>
+                        <a href="#">Azure</a>
+                        <a href="#">Google Cloud</a>
+                        <a href="#">DevOps</a>
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="mega">
+                Data & AI <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu small">
+
+                    <!-- DATA COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> Data</h4>
+
+                        <a href="#">Strategy Consulting</a>
+                        <a href="#">Processing</a>
+                        <a href="#">Governance Solution</a>
+                        <a href="#">Storage Solution</a>
+                        <a href="#">Quality Management</a>
+                        <a href="#">Modelling Design</a>
+                        <a href="#">Architecture</a>
+                        <a href="#">Analytics & Visualization</a>
+                        <a href="#">Cloud Data Migration</a>
+                    </div>
+
+                    <!-- AI COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-microchip"></i> AI</h4>
+
+                        <a href="#">Custom AI Development</a>
+                        <a href="#">AI Consulting Strategy</a>
+                        <a href="#">AI Business Intelligence</a>
+                        <a href="#">Large Language Models Solutions</a>
+                        <a href="#">AI Personalized Customer Experience</a>
+                        <a href="#">Blockchain</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Security <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu Security  ">
+                    <div class="mega-column">
+                        <a href="#">PKI (Public Key Infrastructure)</a>
+                        <a href="#">Web Application Security</a>
+                        <a href="#">Mobile Application Services</a>
+                        <a href="#">API Security</a>
+                        <a href="#">Cloud Security Services</a>
+                        <a href="#">Network Penetration Testing</a>
+                    </div>
+            </li>
+
+            <li class="mega">
+                Industries <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu industries-menu">
+
+                    <a href="#"><i class="fa fa-plane"></i> Travel & Hospitality</a>
+                    <a href="#"><i class="fa fa-home"></i> Mortgage & Lending</a>
+                    <a href="#"><i class="fa fa-money-bill"></i> Finance</a>
+                    <a href="#"><i class="fa fa-graduation-cap"></i> E-Learning & Education</a>
+                    <a href="#"><i class="fa fa-building"></i> Real Estate</a>
+
+                    <a href="#"><i class="fa fa-film"></i> Media & Entertainment</a>
+                    <a href="#"><i class="fa fa-coffee"></i> Food & Beverage</a>
+                    <a href="#"><i class="fa fa-university"></i> Banking & Payment</a>
+                    <a href="#"><i class="fa fa-tint"></i> Oil & Gas</a>
+                    <a href="#"><i class="fa fa-heart"></i> Healthcare</a>
+
+                    <a href="#"><i class="fa fa-truck"></i> Logistics</a>
+                    <a href="#"><i class="fa fa-car"></i> Automotive</a>
+                    <a href="#"><i class="fa fa-plane-departure"></i> Aviation</a>
+                    <a href="#"><i class="fa fa-book"></i> Publishing</a>
+                    <a href="#"><i class="fa fa-shopping-cart"></i> Retail / FMCG</a>
+
+                    <a href="#"><i class="fa fa-bolt"></i> Energy & Utilities</a>
+                    <a href="#"><i class="fa fa-futbol"></i> Sports</a>
+                    <a href="#"><i class="fa fa-industry"></i> Construction</a>
+                    <a href="#"><i class="fa fa-coins"></i> Fintech</a>
+
+                </div>
+            </li>
+
+
+            <li class="mega">
+                On-Demand Developer <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Hire React Dev</a>
+                        <a href="#">Hire Node Dev</a>
+                        <a href="#">Hire Python Dev</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="mega">
+                Technologies <i class="fa fa-chevron-down .nav-arrow"></i></a>
+
+                <div class="mega-menu Technologies">
+
+
+                    <!-- Mobile Apps -->
+                    <div class="mega-column   ">
+                        <h4><i class="fa fa-mobile-screen"></i> Mobile Apps</h4>
+                        <a href="#"><i class="fa-brands fa-android"></i> Android</a>
+                        <a href="#"><i class="fa-brands fa-react"></i> React Native</a>
+                        <a href="#"><i class="fa-brands fa-apple"></i> iOS</a>
+                        <a href="#"><i class="fa-solid fa-code"></i> Flutter</a>
+                        <a href="#"><i class="fa-brands fa-swift"></i> Swift</a>
+                        <a href="#"><i class="fa-solid fa-k"></i> Kotlin</a>
+                        <a href="#"><i class="fa-solid fa-x"></i> Xamarin</a>
+                    </div>
+
+                    <!-- Ecommerce -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cart-shopping"></i> Ecommerce</h4>
+                        <a href="#"><i class="fa-brands fa-shopify"></i> Shopify</a>
+                        <a href="#"><i class="fa fa-store"></i> WooCommerce</a>
+                        <a href="#"><i class="fa-brands fa-magento"></i> Magento</a>
+                        <a href="#"><i class="fa-solid fa-bag-shopping"></i> BigCommerce</a>
+                        <a href="#"><i class="fa-solid fa-store"></i> Adobe Commerce</a>
+                        <a href="#"><i class="fa-solid fa-cart-plus"></i> Symphony</a>
+                    </div>
+
+                    <!-- CMS -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> CMS</h4>
+                        <a href="#"><i class="fa-brands fa-wordpress"></i> WordPress</a>
+                        <a href="#"><i class="fa fa-cube"></i> Drupal</a>
+                        <a href="#"><i class="fa fa-file"></i> Joomla</a>
+                        <a href="#"><i class="fa fa-database"></i> Sitecore</a>
+                        <a href="#"><i class="fa fa-server"></i> Umbraco</a>
+                        <a href="#"><i class="fa fa-building"></i> SharePoint</a>
+                        <a href="#"><i class="fa fa-cloud"></i> Pantheon</a>
+                        <a href="#"><i class="fa fa-code"></i> AEM Development</a>
+                    </div>
+
+                    <!-- Custom Development -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Custom Development</h4>
+                        <a href="#"><i class="fa-brands fa-php"></i> PHP</a>
+                        <a href="#"><i class="fa-brands fa-laravel"></i> Laravel</a>
+                        <a href="#"><i class="fa-brands fa-node-js"></i> NodeJS</a>
+                        <a href="#"><i class="fa-brands fa-python"></i> Python</a>
+                        <a href="#"><i class="fa-brands fa-js"></i> JavaScript</a>
+                        <a href="#"><i class="fa-brands fa-java"></i> Java</a>
+                        <a href="#"><i class="fa-solid fa-c"></i> C#</a>
+                        <a href="#"><i class="fa-solid fa-terminal"></i> Spring</a>
+                        <a href="#"><i class="fa-solid fa-code-branch"></i> ROR</a>
+                    </div>
+
+                    <!-- Full Stack -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Full Stack</h4>
+                        <a href="#">MEAN</a>
+                        <a href="#">MERN</a>
+                        <a href="#">Full Stack</a>
+                    </div>
+
+                    <!-- CRM -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> CRM</h4>
+                        <a href="#"><i class="fa fa-cloud"></i> ServiceNow</a>
+                        <a href="#"><i class="fa fa-building"></i> Odoo</a>
+                        <a href="#"><i class="fa-brands fa-salesforce"></i> Salesforce</a>
+                    </div>
+
+                    <!-- Games -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-gamepad"></i> Games</h4>
+                        <a href="#">Unity</a>
+                        <a href="#">Unreal</a>
+                        <a href="#">Maya</a>
+                    </div>
+
+                    <!-- Cloud -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cloud"></i> Cloud</h4>
+                        <a href="#"><i class="fa-brands fa-aws"></i> AWS</a>
+                        <a href="#"><i class="fa-brands fa-microsoft"></i> Azure</a>
+                        <a href="#"><i class="fa-brands fa-google"></i> Google Cloud</a>
+                        <a href="#"><i class="fa-solid fa-gears"></i> DevOps</a>
+                    </div>
+
+                    <!-- Other -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Other</h4>
+                        <a href="#">Golang</a>
+                        <a href="#">AR / VR</a>
+                    </div>
+
+                </div>
+
+            </li>
+
+            <li class="mega">
+                Success Stories <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Case Studies</a>
+                        <a href="#">Testimonials</a>
+                    </div>
+                </div>
+
+            </li>
+
+        </ul>
+
+        <a href="./contact-us-page.html" id="cont" type="button">Contact Us</a>
+
+    </div>
+
+
+  <!-- LANDING SECTION -->
+  <section class="main-section">
+    <div class="content">
+      <h4 class="tagline">WEB DEVELOPMENT SOLUTION</h4>
+      <h1>Custom Website <br> Development Services</h1>
+
+      <div class="features">
+        <ul>
+          <li>💻 Custom Web Design & Development</li>
+          <li>📱 Responsive and Mobile First Website</li>
+          <li>🔒 Secure and Robust Development</li>
+        </ul>
+        <ul>
+          <li>🎨 Creative UX/UI and SEO Optimised Design</li>
+          <li>⚙️ Integration and Migration Services</li>
+          <li>🔁 Ongoing Support and Maintenance</li>
+        </ul>
+      </div>
+
+      <div class="ratings">
+        <div><strong>Gartner</strong><br>⭐⭐⭐⭐⭐</div>
+        <div><strong>Clutch</strong><br>⭐⭐⭐⭐</div>
+        <div><strong>HubSpot</strong><br>⭐⭐⭐⭐⭐</div>
+        <div><strong>Salesforce</strong><br>⭐⭐⭐⭐⭐</div>
+      </div>
+
+      <div class="stats">
+        <div><h2>600+</h2><p>Developers</p></div>
+        <div><h2>70%</h2><p>Cost Savings</p></div>
+        <div><h2>14K+</h2><p>Websites Delivered</p></div>
+      </div>
+    </div>
+
+    <div class="form-box">
+      <h2>Book Free Consultation</h2>
+      <p>Fill out the form and our experts will contact you within 24 hrs.</p>
+
+      <form id="consultationForm">
+        <input type="text" placeholder="Full Name*" required>
+        <input type="email" placeholder="Email*" required>
+        <input type="text" placeholder="Phone Number*" required>
+        <textarea placeholder="Your Requirement*" required></textarea>
+        <button type="submit">Submit Your Requirement!</button>
+      </form>
+
+      <div class="offer">🚀 Unlock Savings — 10% Off On First Invoice</div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="partners">
+    <h2>Partnered with Startups and <span>Fortune 500</span></h2>
+    <div class="partner-logos">
+      <img src="https://www.dotsquares.com/assets/service-images/company8.webp">
+      <img src="https://www.dotsquares.com/assets/service-images/company15.webp">
+      <img src="https://www.dotsquares.com/assets/service-images/company23.webp">
+      <img src="https://www.dotsquares.com/assets/service-images/company2.webp">
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="achievements">
+    <h4>ACHIEVEMENTS</h4>
+    <h2>Recognised for Excellence in Web Development</h2>
+    <p>Trusted by global enterprises and startups to deliver world-class solutions.</p>
+    <div class="awards">
+      <img src="https://dummyimage.com/100x100/ccc/000&text=Forbes">
+      <img src="https://dummyimage.com/100x100/ccc/000&text=Clutch">
+      <img src="https://dummyimage.com/100x100/ccc/000&text=Leader">
+    </div>
+  </section>
+
+  <!-- FIRST SERVICE ROW -->
+  <section class="services-section">
+    <h4 class="section-subtitle">SERVICES</h4>
+    <h2 class="section-title">Customized Web Development Services for Your Success</h2>
+
+    <div class="service-cards">
+      <div class="service-card">
+        <div class="line"></div>
+        <h3>Website Design & Development</h3>
+        <p>We create stunning, functional, and responsive websites that engage users.</p>
+        <div class="tags">
+          <span>Custom Design</span><span>Responsive Layout</span><span>SEO Friendly</span><span>User-Centric</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+
+      <div class="service-card">
+        <div class="line"></div>
+        <h3>CMS Development</h3>
+        <p>Empower your website with WordPress, Drupal, or custom CMS solutions.</p>
+        <div class="tags"><span>Multi-User</span><span>SEO Tools</span><span>Analytics</span></div>
+        <div class="arrow">→</div>
+      </div>
+
+      <div class="service-card">
+        <div class="line"></div>
+        <h3>API Development & Integration</h3>
+        <p>Integrate external services with powerful custom APIs for dynamic apps.</p>
+        <div class="tags"><span>Custom API</span><span>Integration</span><span>Secure</span></div>
+        <div class="arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECOND SERVICE ROW (NEW IMAGE SECTION) -->
+  <section class="services-section">
+    <div class="service-cards">
+      <div class="service-card">
+        <div class="line"></div>
+        <h3>Headless Development</h3>
+        <p>Craft exceptional user experiences with flexible, future-proof web applications.</p>
+        <div class="tags">
+          <span>Rapid Development</span>
+          <span>API-Driven</span>
+          <span>Enhanced Security</span>
+          <span>Seamless Integration</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+
+      <div class="service-card">
+        <div class="line"></div>
+        <h3>Upgrade & Migration</h3>
+        <p>Upgrade or migrate to a new platform smoothly and efficiently.</p>
+        <div class="tags">
+          <span>Data Integrity</span>
+          <span>Platform Migration</span>
+          <span>Mitigate Risks</span>
+          <span>Performance Optimization</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+
+      <div class="service-card">
+        <div class="line"></div>
+        <h3>Maintenance & Support</h3>
+        <p>We maintain your web apps for performance, security, and reliability.</p>
+        <div class="tags">
+          <span>Proactive Maintenance</span>
+          <span>Backup & Recovery</span>
+          <span>Bug Fixes</span>
+          <span>Continuous Optimisation</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="universal-cta">
+  <div class="cta-inner">
+
+    <div class="cta-text">
+      <h1>Craft a Captivating Online Presence for Your Brand!</h1>
+      <p>
+        Our custom web development services turn your vision into a compelling
+        online presence.
+      </p>
+
+      <a href="#" class="cta-button">
+        Request a Free Quote Today →
+      </a>
+    </div>
+
+    <div class="cta-visual">
+      <img src="images/cta-laptop.png" alt="Website Development Banner">
+    </div>
+
+  </div>
+</section>
+
+
+<section class="beyond-basics">
+  <div class="bb-container">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="bb-sidebar">
+      <div class="bb-item active">
+        🔍 <span>SEO Optimisation</span>
+      </div>
+      <div class="bb-item">
+        🔐 <span>Security</span>
+      </div>
+      <div class="bb-item">
+        🛒 <span>E-Commerce Integration</span>
+      </div>
+      <div class="bb-item">
+        📈 <span>Conversion Rate Optimisation</span>
+      </div>
+    </div>
+
+    <!-- CENTER CONTENT -->
+    <div class="bb-content">
+      <p class="bb-topline">WE ARE THE EXPERTS</p>
+      <h2>We Go Beyond the Basics</h2>
+
+      <p class="bb-subtitle">TAILORED EXCELLENCE</p>
+      <h3>SEO Optimisation</h3>
+
+      <p class="bb-desc">
+        We ensure that your website is optimised for search engines right from
+        the start. We optimise meta tags, headers, content, and images to
+        improve search engine visibility and enhance website speed and mobile
+        responsiveness for better search rankings.
+      </p>
+
+      <div class="bb-points">
+        <span>✔ Keyword Research</span>
+        <span>✔ On-Page SEO</span>
+        <span>✔ Technical SEO</span>
+        <span>✔ Page Speed Optimisation</span>
+      </div>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="bb-image">
+      <img src="https://www.dotsquares.com/assets/service-images/expert4.webp" alt="SEO Optimisation">
+    </div>
+
+  </div>
+</section>
+
+
+<section class="ds-advantages">
+  <div class="ds-container">
+
+    <p class="ds-topline">UNMATCHED EXPERTISE</p>
+    <h2 class="ds-heading">
+      Advantages of Hiring Developers from <span>Dotsquares</span>
+    </h2>
+
+    <div class="ds-cards">
+
+      <div class="ds-card">
+        <div class="ds-icon">🛡️</div>
+        <h3>ISO 27001 Certified Security</h3>
+        <p>
+          We maintain the highest international standards for data protection
+          with ISO 27001:2022 certification, ensuring your intellectual property
+          and sensitive information remain 100% secure.
+        </p>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-icon">⭐</div>
+        <h3>1000+ In-House Developers</h3>
+        <p>
+          Our team of 1,000+ in-house experts is recruited through a rigorous
+          screening process, selecting only the top technical talent to ensure
+          premium quality for every project.
+        </p>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-icon">🌐</div>
+        <h3>24+ Years of Proven Excellence</h3>
+        <p>
+          With over 27,000+ successful projects delivered since 2002, we bring
+          deep industry experience and a stable, reliable foundation to every
+          partnership we build.
+        </p>
+      </div>
+
+      <div class="ds-card">
+        <div class="ds-icon">🤝</div>
+        <h3>Trusted Global Technology Partners</h3>
+        <p>
+          We are proud Microsoft Gold, AWS, and Salesforce Consulting partners,
+          ensuring your solutions are built using the latest enterprise-grade
+          technologies.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="ds-cta">
+      <a href="#" class="ds-btn">Hire Now</a>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="cms-platforms">
+  <div class="cms-container">
+
+    <p class="cms-topline">CMS PLATFORMS</p>
+    <h2 class="cms-heading">CMS Platforms We Work With</h2>
+
+    <div class="cms-grid">
+
+      <div class="cms-card">
+        <div class="cms-icon wordpress">W</div>
+        <h3>WordPress</h3>
+        <p>
+          Flexible, SEO-friendly WordPress solutions for blogs, business
+          websites, and scalable CMS platforms.
+        </p>
+        <a href="https://www.dotsquares.com/technology/wordpress-development" class="cms-link">👥 Explore More</a>
+      </div>
+
+      <div class="cms-card">
+        <div class="cms-icon drupal">D</div>
+        <h3>Drupal</h3>
+        <p>
+          Enterprise-grade Drupal development for secure, high-performance,
+          and content-heavy websites.
+        </p>
+        <a href="https://www.dotsquares.com/technology/drupal-development" class="cms-link">👥 Explore More</a>
+      </div>
+
+      <div class="cms-card">
+        <div class="cms-icon umbraco">U</div>
+        <h3>Umbraco</h3>
+        <p>
+          Modern Umbraco CMS development for fast, flexible, and
+          editor-friendly .NET websites.
+        </p>
+        <a href="https://www.dotsquares.com/technology/umbraco-development" class="cms-link">👥 Explore More</a>
+      </div>
+
+      <div class="cms-card">
+        <div class="cms-icon sitecore">S</div>
+        <h3>Sitecore</h3>
+        <p>
+          Personalized, experience-driven Sitecore CMS solutions for
+          enterprise digital transformation.
+        </p>
+        <a href="https://www.dotsquares.com/technology/sitecore-development" class="cms-link">👥 Explore More</a>
+      </div>
+
+      <div class="cms-card">
+        <div class="cms-icon craft">C</div>
+        <h3>Craft CMS</h3>
+        <p>
+          Custom Craft CMS builds designed for structured content,
+          performance, and editorial control.
+        </p>
+        <a href="https://www.dotsquares.com/technology/craftcms" class="cms-link">👥 Explore More</a>
+      </div>
+
+      <div class="cms-card">
+        <div class="cms-icon acquia">A</div>
+        <h3>Acquia</h3>
+        <p>
+          Acquia-powered Drupal solutions for large enterprises needing
+          scalability, security, and governance.
+        </p>
+        <a href="https://www.dotsquares.com/technology/acquia-development" class="cms-link">👥 Explore More</a>
+      </div>
+
+      <div class="cms-card">
+        <div class="cms-icon joomla">J</div>
+        <h3>Joomla</h3>
+        <p>
+          Robust Joomla development for multilingual, feature-rich websites
+          with easy content management.
+        </p>
+        <a href="https://www.dotsquares.com/technology/joomla-development" class="cms-link">👥 Explore More</a>
+      </div>
+
+      <div class="cms-card">
+        <div class="cms-icon sharepoint">S</div>
+        <h3>SharePoint</h3>
+        <p>
+          SharePoint CMS solutions for intranets, document management,
+          and enterprise collaboration.
+        </p>
+        <a href="https://www.dotsquares.com/technology/sharepoint-development" class="cms-link">👥 Explore More</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="tech-container">
+
+    <div class="tech-grid">
+
+      <!-- Card 1 -->
+      <div class="tech-card">
+        <div class="tech-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png" alt="Pantheon">
+        </div>
+        <h3>Pantheon</h3>
+        <p>
+          High-performance CMS hosting and development using Pantheon
+          for WordPress and Drupal platforms.
+        </p>
+        <a href="#" class="tech-link">👥 Explore More</a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="tech-card">
+        <div class="tech-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968517.png" alt="AEM">
+        </div>
+        <h3>Adobe Experience Manager (AEM)</h3>
+        <p>
+          Enterprise AEM development for content-driven,
+          omnichannel digital experiences.
+        </p>
+        <a href="#" class="tech-link">👥 Explore More</a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="tech-card">
+        <div class="tech-icon">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Sitefinity_logo.png" alt="Sitefinity">
+        </div>
+        <h3>Sitefinity</h3>
+        <p>
+          Secure and scalable Sitefinity CMS solutions
+          for businesses using the .NET ecosystem.
+        </p>
+        <a href="#" class="tech-link">👥 Explore More</a>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="tech-card">
+        <div class="tech-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968919.png" alt="Shopify">
+        </div>
+        <h3>Shopify</h3>
+        <p>
+          End-to-end Shopify development for modern
+          eCommerce brands, from setup to customization.
+        </p>
+        <a href="#" class="tech-link">👥 Explore More</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="portfolio-section">
+  <div class="portfolio-header">
+    <span class="tag">PORTFOLIO</span>
+    <h2>What we have done</h2>
+    <p>
+      Explore some of our PHP web development projects demonstrating our expertise
+      in harnessing PHP to create robust and scalable solutions.
+    </p>
+  </div>
+
+  <div class="portfolio-cards">
+
+    <!-- Card 1 -->
+    <div class="portfolio-card">
+      <div class="image-box">
+        <img src="https://www.dotsquares.com/assets/case2.webp" alt="Bigtalks Project">
+      </div>
+
+      <span class="badge">Web Development</span>
+      <h3>Bigtalks</h3>
+
+      <p class="description">
+        Wilderness Wear stands out from the competition by offering premium,
+        self-manufactured outdoor clothing designed and produced in Australia.
+      </p>
+
+      <div class="meta">
+        <div>
+          <span>TECHNOLOGY</span>
+          <strong>WordPress</strong>
+        </div>
+        <div>
+          <span>REGION</span>
+          <strong>Australia</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="portfolio-card">
+      <div class="image-box">
+        <img src="https://www.dotsquares.com/assets/service-images/case4.webp" alt="Manduka Project">
+      </div>
+
+      <span class="badge">Web Development</span>
+      <h3>Manduka</h3>
+
+      <p class="description">
+        Mithree Trading is a one-stop shop for restaurants and grocery stores
+        looking for authentic Thai food supplies.
+      </p>
+
+      <div class="meta">
+        <div>
+          <span>TECHNOLOGY</span>
+          <strong>WordPress</strong>
+        </div>
+        <div>
+          <span>REGION</span>
+          <strong>Australia</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="tech-section">
+  <div class="tech-header">
+    <span class="small-title">OTHER TECHNOLOGIES WE WORK ON</span>
+    <h2>Tailored Technologies to Conquer Your Development Challenges</h2>
+    <p>
+      Harness the power of our advanced technologies to elevate user interaction
+      and drive engagement.
+    </p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tech-tabs">
+    <button class="tab active">Frontend</button>
+    <button class="tab">Backend</button>
+    <button class="tab">Mobile</button>
+    <button class="tab">Database</button>
+    <button class="tab">Cloud</button>
+    <button class="tab">DevOps</button>
+    <button class="tab">Ecommerce</button>
+    <button class="tab">CRM</button>
+    <button class="tab">CMS</button>
+  </div>
+
+  <!-- Technologies -->
+  <div class="tech-cards">
+    <div class="tech-card">
+      <img src="https://www.dotsquares.com/assets/service-images/tech1.webp" alt="Angular JS" width="20px" height="20px">
+      <span>Angular JS</span>
+    </div>
+
+    <div class="tech-card">
+      <img src="https://www.dotsquares.com/assets/service-images/tech2.webp" alt="React JS">
+      <span>React JS</span>
+    </div>
+
+    <div class="tech-card">
+      <img src="https://www.dotsquares.com/assets/service-images/tech3.webp" alt="Vue JS">
+      <span>Vue JS</span>
+    </div>
+
+    <div class="tech-card">
+      <img src="https://www.dotsquares.com/assets/service-images/tech4.webp" alt="JavaScript">
+      <span>JavaScript</span>
+    </div>
+
+    <div class="tech-card">
+      <img src="https://www.dotsquares.com/assets/service-images/tech5.webp" alt="CSS 3">
+      <span>CSS 3</span>
+    </div>
+
+    <div class="tech-card">
+      <img src="https://www.dotsquares.com/assets/service-images/tech6.webp" alt="HTML 5">
+      <span>HTML 5</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="why-choose-us">
+  <div class="wcu-container">
+
+    <span class="wcu-tag">WHY CHOOSE US</span>
+    <h2 class="wcu-title">
+      The Advantages of Working with Dotsquares for Web Development
+    </h2>
+    <p class="wcu-subtitle">
+      We don't just build websites – we craft solutions that transform your business.
+      Here's what sets us apart:
+    </p>
+
+    <div class="wcu-grid">
+
+      <div class="wcu-card">
+        <div class="wcu-icon">💬</div>
+        <h3>Competitive Rates</h3>
+        <p>
+          Our rates are highly competitive, ensuring that you receive excellent value
+          for your money without compromising on quality.
+        </p>
+      </div>
+
+      <div class="wcu-card">
+        <div class="wcu-icon">⏱️</div>
+        <h3>Quality</h3>
+        <p>
+          Our CMMI level 3 appraisal and Agile Alliance membership ensure strong processes
+          and high-quality results every time.
+        </p>
+      </div>
+
+      <div class="wcu-card">
+        <div class="wcu-icon">🏢</div>
+        <h3>In-House Expertise</h3>
+        <p>
+          1,000+ designers, developers, and managers work directly from our global offices
+          for complete project control.
+        </p>
+      </div>
+
+      <div class="wcu-card">
+        <div class="wcu-icon">🔐</div>
+        <h3>Security & Confidentiality</h3>
+        <p>
+          Your data and intellectual property remain fully confidential and always belong
+          to you.
+        </p>
+      </div>
+
+      <div class="wcu-card">
+        <div class="wcu-icon">🚀</div>
+        <h3>On-Time Delivery</h3>
+        <p>
+          Agile processes and modern project tools help us deliver high-quality products
+          exactly when expected.
+        </p>
+      </div>
+
+      <div class="wcu-card">
+        <div class="wcu-icon">🔄</div>
+        <h3>Flexible Engagement Models</h3>
+        <p>
+          Choose engagement models that fit your needs and scale seamlessly as your
+          business grows.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- main footer -->
+   <footer class="ds-footer">
+
+  <!-- NEWSLETTER -->
+  <div class="ds-newsletter">
+    <div class="ds-left">
+      <h2>Get insights from<br>the experts</h2>
+    </div>
+
+    <div class="ds-subscribe">
+      <input type="email" id="emailInput" placeholder="Enter your mail id" required>
+      <button type="button" id="subscribeBtn">Subscribe ✉</button>
+    </div>
+    <p id="msg" class="sub-msg"></p>
+
+
+      <label class="ds-checkbox">
+        <input type="checkbox" style="width: 17px; height: 17px;">
+        I agree to receive promotional emails.
+        <a href="#">Privacy Policy</a>
+      </label>
+    </div>
+  </div>
+
+  <div class="ds-divider"></div>
+
+  <!-- OFFICES -->
+  <div class="ds-grid">
+
+    <div class="ds-office">
+      <span>support@infinoappdevelopment.com</span>
+    </div>
+
+    
+
+    <div class="ds-india">
+      <h2>PRATAP NAGAR, JAIPUR</h2>
+      <p>Rajasthan , INDIA</p>
+      <span>+91 76900 44222</span>
+      <h4>Job & Internship</h4>
+      
+    </div>
+
+  </div>
+
+
+<!-- BOTTOM FOOTER -->
+<div class="site-footer">
+
+  <div class="footer-top">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-content">
+
+    <div class="footer-left">
+      <div class="footer-links">
+        <a href="#">Terms</a> |
+        <a href="#">Privacy</a> |
+        <a href="#">Conditions</a>
+      </div>
+
+      <p>Registered in England & Wales No.: 04381390</p>
+      <p>Dotsquares® is a registered trademark.</p>
+    </div>
+
+    <div class="footer-right">
+      <img src="https://via.placeholder.com/120x60?text=ISO" alt="">
+      <img src="https://via.placeholder.com/120x60?text=Secure" alt="">
+    </div>
+
+  </div>
+</div>
+</footer>
+
+
+
+
+
+
+
+
+   <script>
+    // Form submit popup
+    document.getElementById("consultationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Thank you! Our team will contact you within 24 hours.");
+      this.reset();
+    });
+
+    // Card animation
+    const cards = document.querySelectorAll(".service-card");
+    window.addEventListener("scroll", () => {
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }
+      });
+    });
+    cards.forEach(card => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(40px)";
+      card.style.transition = "all 0.6s ease";
+    });
+
+
+  </script>
+
+
+<script>
+  const cards = document.querySelectorAll(".wcu-card");
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  cards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(30px)";
+    observer.observe(card);
+  });
+</script> -->
+
+
+<!-- <script>
+  // Form submit popup
+  document.getElementById("consultationForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("Thank you! Our team will contact you within 24 hours.");
+    this.reset();
+  });
+
+  // Service card animation (old section)
+  const serviceCards = document.querySelectorAll(".service-card");
+
+  serviceCards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(40px)";
+    card.style.transition = "all 0.6s ease";
+  });
+
+  window.addEventListener("scroll", () => {
+    serviceCards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        card.style.opacity = "1";
+        card.style.transform = "translateY(0)";
+      }
+    });
+  });
+</script>
+
+<script>
+  // Why Choose Us card animation
+  const wcuCards = document.querySelectorAll(".wcu-card");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  wcuCards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(30px)";
+    card.style.transition = "all 0.6s ease";
+    observer.observe(card);
+  });
+</script> -->
+
+
+
+  
+</body>
+</html>

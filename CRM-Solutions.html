@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRM Development</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/footer.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ================= BODY ================= */
+body{
+    background:#ffffff;
+    color:#4f4d4d;
+    overflow-x: hidden;
+}
+
+/* ================= CRM SECTION ================= */
+.crm-section{
+    max-width:1400px;
+    margin:auto;
+    padding:70px 80px 140px;
+    display:flex;
+    align-items:center;
+  
+}
+
+/* LEFT */
+.crm-left{
+    width:55%;
+}
+
+.crm-left small{
+    color:#ff8a1f;
+    font-weight:600;
+}
+
+.crm-left h1{
+    font-size:48px;
+    margin:15px 0 30px;
+    line-height:1.2;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.feature{
+    display:flex;
+    gap:15px;
+}
+
+.feature-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#1e1e1e;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+}
+
+.feature p{
+    font-size:16px;
+    line-height:1.5;
+}
+
+/* RATINGS */
+.ratings{
+    display:flex;
+    gap:35px;
+    margin-top:40px;
+}
+
+.rating-box span{
+    display:block;
+    font-weight:bold;
+}
+
+.stars{
+    color:#ffb400;
+}
+
+/* RIGHT FORM */
+.crm-right{
+    width:45%;
+}
+
+.form-box{
+    background:#000;
+    padding:40px;
+    border-radius:12px;
+}
+
+.form-box h2{
+    color:#ff8a1f;
+    text-align:center;
+}
+
+.form-box p{
+    text-align:center;
+    font-size:14px;
+    margin:10px 0 25px;
+    color:#ccc;
+}
+
+.form-row{
+    display:flex;
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.form-row input,
+.form-row textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:6px;
+    font-size:14px;
+}
+
+textarea{
+    height:110px;
+    resize:none;
+}
+
+.submit-btn{
+    width:100%;
+    background:#ff8a1f;
+    border:none;
+    padding:16px;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* ================= STATS & PARTNERS ================= */
+.stats-partners{
+    background:#fff;
+    color:#000;
+    padding:60px 0;
+     
+}
+
+/* STATS BOX */
+.stats-box{
+    max-width:1100px;
+    margin:-100px auto 60px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    display:flex;
+    padding-top: 10px;
+
+   
+}
+
+.stat{
+    width:33.33%;
+    text-align:center;
+    position:relative;
+}
+
+.stat:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    right:0;
+    top:10%;
+    height:80%;
+    width:1px;
+    background:#ddd;
+}
+
+.stat h2{
+    font-size:48px;
+    color:#ff8a1f;
+}
+
+.stat p{
+    font-size:18px;
+}
+
+/* PARTNERS MARQUEE ANIMATION */
+.partners{
+    text-align:center;
+    overflow: hidden;
+}
+
+.partners h2{
+    font-size:36px;
+    margin-bottom:40px;
+}
+
+.partners span{
+    color:#ff8a1f;
+}
+
+/* Marquee Container */
+.marquee-container {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    mask-image: linear-gradient(to right, hsl(0 0% 0% / 0), hsl(0 0% 0% / 1) 10%, hsl(0 0% 0% / 1) 90%, hsl(0 0% 0% / 0));
+}
+
+.marquee-content {
+    display: flex;
+    flex-shrink: 0;
+    gap: 40px;
+    padding: 20px 0;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 100%;
+    animation: scroll 40s linear infinite;
+}
+
+.marquee-content img {
+    height: 40px;
+    width: auto;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s;
+}
+
+.marquee-content img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Animation Keyframes */
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); } /* Halfway because content is duplicated */
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:992px){
+    .crm-section{
+        flex-direction:column;
+        padding:40px 20px 100px;
+    }
+    .crm-left,.crm-right{
+        width:100%;
+    }
+    .stats-box{
+        flex-direction:column;
+        gap:25px;
+        margin-top:0;
+    }
+    .stat::after{
+        display:none;
+    }
+    .crm-left h1 {
+        font-size: 32px;
+    }
+}
+
+
+
+
+.crm-section1 {
+    padding: 60px 20px;
+    background-color: #e3dede;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container1 {
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Logos Grid Styling */
+.logos-grid1 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: center;
+    justify-items: center;
+}
+
+.logo-item1 img {
+    max-width: 140px;
+    height: auto;
+    object-fit: contain;
+}
+
+.logo-item.wide1 {
+    grid-column: span 2; /* Zoho logo ko bada dikhane ke liye */
+}
+
+/* Content Styling */
+.content-side1 {
+    flex: 1;
+    text-align: left;
+}
+
+.sub-heading1 {
+    color: #f37021; /* Orange color from image */
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.content-side1 h1 {
+    font-size: 36px;
+    color: #000;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.content-side1 p {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Responsive (Mobile ke liye) */
+@media (max-width: 768px) {
+    .container1 {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .content-side1 {
+        text-align: center;
+    }
+
+    .logos-grid1 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+.services-section {
+    background-color: white;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-top: 10px;
+    padding: 0;
+}
+
+.header-p {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.subtitle {
+    color: #ff6b00;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 17px;
+   
+}
+
+.header-p h2 {
+    font-size: 32px;
+    margin-top: 10px;
+    color: #ffffff;
+}
+
+.container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Card Styling */
+.card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    padding: 20px;
+    width: 360px;
+    position: relative;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 77px;
+    height: 4px;
+    background: linear-gradient(77deg, #f48120, #ffc391);
+    transition: 0.9s ease;
+    margin-top: 10px;
+}
+
+.card:hover::before {
+    width: 100%;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.card p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Feature List */
+.card .features {
+    display: block;
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.features li {
+    background: linear-gradient(to right, #ffeadb, #fff9f5);
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #444;
+}
+
+/* Circular Arrow Button */
+.arrow-btn {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-left: auto;
+    text-decoration: none;
+    color: #333;
+}
+
+.arrow-btn:hover {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+
+
+/* ===== HERO SECTION ===== */
+.hero-section{
+    max-width:1250px;
+    height: 450px;
+    margin:40px auto;
+    background:#000;
+    border-radius:20px;
+    padding:70px 80px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    overflow:hidden;
+}
+
+/* LEFT CONTENT */
+.hero-left{
+    width:55%;
+}
+
+.hero-left h1{
+    color:#fff;
+    font-size:48px;
+    line-height:1.3;
+    margin-bottom:30px;
+}
+
+.hero-left .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#ff8c1a;
+    color:#fff;
+    padding:16px 28px;
+    font-size:18px;
+    font-weight:600;
+    border-radius:10px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.hero-left .btn:hover{
+    background:#e67600;
+}
+
+/* RIGHT IMAGE */
+.hero-right{
+    width:45%;
+    text-align:right;
+}
+
+.hero-right img{
+    max-width:100%;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .hero-section{
+        flex-direction:column;
+        text-align:center;
+        padding:50px 30px;
+    }
+
+    .hero-left, .hero-right{
+        width:100%;
+    }
+
+    .hero-left h1{
+        font-size:36px;
+    }
+
+    .hero-right{
+        margin-top:40px;
+    }
+}
+
+
+
+.container2 {
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.title1 {
+    color: #e67600;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.title2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.card-grid2 {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card2 {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    width: 30%;
+    min-width: 300px;
+    text-align: left;
+}
+
+.icon-container2 {
+    background: #fff5f2;
+    height: 150px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-title2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.features-list2 {
+    list-style: none;
+    padding: 0;
+}
+
+.features-list2 li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* Bullet point styling */
+.features-list2 li::before {
+    content: '→'; 
+    position: absolute;
+    left: 0;
+    color: #000;
+    font-weight: bold;
+}
+
+.cta-button2 {
+    margin-top: 40px;
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
+    text-decoration: none;
+    display: inline-block;
+}
+
+
+
+
+.hero-container {
+    background-color: rgb(244, 241, 241);
+    margin-top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 8%;
+    gap: 40px;
+}
+
+.content-side {
+    flex: 1;
+}
+
+.brand-label {
+    color: #f28b30;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 15px 0;
+    color: #000;
+}
+
+p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+.features-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.icon {
+    border: 2px solid #000;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+.btn-learn {
+    background-color: #f28b30;
+    color: white;
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Image & Badge Styling */
+
+
+.main-img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+
+
+.crm-container {
+    background-color: rgb(244, 241, 241);
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 8%;
+    align-items: center;
+    gap: 50px;
+}
+
+/* Image Section */
+.image-section {
+    flex: 1;
+    position: relative;
+}
+
+.dashboard-img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+
+/* Content Section */
+.content-section {
+    flex: 1;
+}
+
+.brand-name {
+    color: #ff7a59;
+    letter-spacing: 1px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.main-title {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.description {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.features-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.features-list li {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    color: #333;
+}
+
+.arrow {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    border: 2px solid #333;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 22px;
+    font-size: 14px;
+    margin-right: 15px;
+}
+
+/* Button */
+.cta-button {
+    background-color: #ff8f33;
+    color: white;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    display: inline-block;
+    transition: background 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #e67e22;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .crm-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .features-list li {
+        justify-content: center;
+    }
+}
+
+
+
+/* ===== SECTION ===== */
+.crm-section{
+    background-color: rgb(244, 241, 241);
+    max-width:1400px;
+    margin:auto;
+    padding:60px 80px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+/* ===== LEFT CONTENT ===== */
+.crm-left{
+    width:45%;
+}
+
+.crm-left small{
+    color:#ff7a18;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.crm-left h1{
+    font-size:42px;
+    margin:15px 0;
+    color:#000;
+}
+
+.crm-left p{
+    color:#555;
+    font-size:16px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.crm-left ul{
+    list-style:none;
+}
+
+.crm-left ul li{
+    font-size:16px;
+    margin-bottom:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.crm-left ul li span{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:2px solid #000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+}
+
+/* BUTTON */
+.crm-btn{
+    margin-top:30px;
+}
+
+.crm-btn a{
+    display:inline-block;
+    background:#ff7a18;
+    color:#fff;
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:6px;
+    font-size:16px;
+    font-weight:600;
+}
+
+/* ===== RIGHT IMAGE ===== */
+.crm-right{
+    width:50%;
+    position:relative;
+}
+
+.crm-right img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* DISCOUNT BADGE */
+.discount{
+    position:absolute;
+    right:-20px;
+    top:40px;
+    background:#ff7a18;
+    color:#fff;
+    padding:18px 15px;
+    border-radius:30px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+}
+
+.discount span{
+    display:block;
+    font-size:18px;
+    margin:6px 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px){
+    .crm-section{
+        flex-direction:column;
+        padding:40px 20px;
+    }
+
+    .crm-left,
+    .crm-right{
+        width:100%;
+    }
+
+    .crm-left{
+        margin-bottom:40px;
+    }
+
+    .discount{
+        right:10px;
+    }
+}
+
+
+/* ===== MAIN SECTION ===== */
+.advantages{
+    max-width:1400px;
+    margin:auto;
+    padding:90px 70px 110px;
+    text-align:center;
+}
+
+/* Top orange text */
+.advantages .small-title{
+    color:#ff7a18;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:2px;
+    margin-bottom:12px;
+}
+
+/* Main heading */
+.advantages h1{
+    font-size:44px;
+    font-weight:700;
+    color:#111;
+    margin-bottom:70px;
+}
+
+/* Cards */
+.adv-cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:35px;
+}
+
+/* Card box */
+.adv-card{
+    background:#fff;
+    border-radius:16px;
+    padding:45px 35px;
+    text-align:left;
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+}
+
+/* Icon circle */
+.adv-icon{
+    width:60px;
+    height:60px;
+    margin-bottom:30px;
+}
+
+.adv-icon svg{
+    width:100%;
+    height:100%;
+    stroke:#ff7a18;
+}
+
+/* Card title */
+.adv-card h3{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:18px;
+    color:#000;
+}
+
+/* Card text */
+.adv-card p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:#555;
+}
+
+/* Button */
+.hire-btn{
+    margin-top:70px;
+}
+
+.hire-btn a{
+    background:#ff7a18;
+    color:#fff;
+    padding:18px 55px;
+    font-size:16px;
+    font-weight:600;
+    border-radius:6px;
+    text-decoration:none;
+    display:inline-block;
+}
+
+/* Responsive */
+@media(max-width:1200px){
+    .adv-cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .adv-cards{
+        grid-template-columns:1fr;
+    }
+    .advantages h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <span>IND <span style="color: white;">+91 76900 44222</span></span>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <div class="logo">
+            <img src="C:\Users\Admin\Downloads\Untitled_design__8_-removebg-preview.png" alt="" width="60px">
+        </div>
+        <div class="small logo">
+          <h3>Infino</h3>
+        </div>
+
+        <ul class="nav-links">
+
+            <li class="mega">
+                Services <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu">
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Design & Development</h4>
+                        <a href="#">Website Development</a>
+                        <a href="./Mobile.html">Mobile App Development</a>
+                        <a href="./E-Commerce.html">E-commerce Development</a>
+                        <a href="#">Software Development</a>
+                        <a href="#">Game Development</a>
+                        <a href="./Bespoke-Development.html">Bespoke Development</a>
+                        <a href="./API-Development.html">API Development</a>
+                        <a href="./Custom-Software-Integration.html">Custom Software Integration</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cogs"></i> Enterprise Services</h4>
+                        <a href="./CRM-Solutions.html">CRM Solutions</a>
+                        <a href="./cloud-solution.html">Cloud Solutions</a>
+                        <a href="./IoT-Solutions.html">IoT Solutions</a>
+                        <a href="./Data-Engineering.html">Data Engineering</a>
+                        <a href="#">AI / ML</a>
+                        <a href="#">Salesforce</a>
+                        <a href="./HubSpot.html">HubSpot</a>
+                        <a href="#">Zoho</a>
+                        <a href="#">MS Dynamics</a>
+                        <a href="#">ServiceNow</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-headset"></i> Support Services</h4>
+                        <a href="./support-services.html"> Services</a>
+                        <a href="./Hosting.html">Hosting</a>
+                        <a href="./Server-Support.html">Server Support</a>
+                        <a href="#">Development Support</a>
+                        <a href="./Staff-Augmentation.html">Staff Augmentation</a>
+                        <a href="./digital-fulfilment.html">Digital Fulfillment</a>
+                        <a href="./itsupportsearvices.html">IT Support Services</a>
+                        <a href="#">DevOps</a>
+                        <a href="#">QA & Testing</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-bullhorn"></i> Digital Marketing</h4>
+                        <a href="#">Search Engine Optimization</a>
+                        <a href="#">Social Media Marketing</a>
+                        <a href="#">Pay Per Click</a>
+                        <a href="#">ORM</a>
+                        <a href="#">Performance Optimization</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Cloud <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="./Aws.html">AWS</a>
+                        <a href="#">Azure</a>
+                        <a href="#">Google Cloud</a>
+                        <a href="#">DevOps</a>
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="mega">
+                Data & AI <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu small">
+
+                    <!-- DATA COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> Data</h4>
+
+                        <a href="#">Strategy Consulting</a>
+                        <a href="#">Processing</a>
+                        <a href="#">Governance Solution</a>
+                        <a href="#">Storage Solution</a>
+                        <a href="#">Quality Management</a>
+                        <a href="#">Modelling Design</a>
+                        <a href="#">Architecture</a>
+                        <a href="#">Analytics & Visualization</a>
+                        <a href="#">Cloud Data Migration</a>
+                    </div>
+
+                    <!-- AI COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-microchip"></i> AI</h4>
+
+                        <a href="#">Custom AI Development</a>
+                        <a href="#">AI Consulting Strategy</a>
+                        <a href="#">AI Business Intelligence</a>
+                        <a href="#">Large Language Models Solutions</a>
+                        <a href="#">AI Personalized Customer Experience</a>
+                        <a href="#">Blockchain</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Security <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu Security  ">
+                    <div class="mega-column">
+                        <a href="#">PKI (Public Key Infrastructure)</a>
+                        <a href="#">Web Application Security</a>
+                        <a href="#">Mobile Application Services</a>
+                        <a href="#">API Security</a>
+                        <a href="#">Cloud Security Services</a>
+                        <a href="#">Network Penetration Testing</a>
+                    </div>
+            </li>
+
+            <li class="mega">
+                Industries <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu industries-menu">
+
+                    <a href="#"><i class="fa fa-plane"></i> Travel & Hospitality</a>
+                    <a href="#"><i class="fa fa-home"></i> Mortgage & Lending</a>
+                    <a href="#"><i class="fa fa-money-bill"></i> Finance</a>
+                    <a href="#"><i class="fa fa-graduation-cap"></i> E-Learning & Education</a>
+                    <a href="#"><i class="fa fa-building"></i> Real Estate</a>
+
+                    <a href="#"><i class="fa fa-film"></i> Media & Entertainment</a>
+                    <a href="#"><i class="fa fa-coffee"></i> Food & Beverage</a>
+                    <a href="#"><i class="fa fa-university"></i> Banking & Payment</a>
+                    <a href="#"><i class="fa fa-tint"></i> Oil & Gas</a>
+                    <a href="#"><i class="fa fa-heart"></i> Healthcare</a>
+
+                    <a href="#"><i class="fa fa-truck"></i> Logistics</a>
+                    <a href="#"><i class="fa fa-car"></i> Automotive</a>
+                    <a href="#"><i class="fa fa-plane-departure"></i> Aviation</a>
+                    <a href="#"><i class="fa fa-book"></i> Publishing</a>
+                    <a href="#"><i class="fa fa-shopping-cart"></i> Retail / FMCG</a>
+
+                    <a href="#"><i class="fa fa-bolt"></i> Energy & Utilities</a>
+                    <a href="#"><i class="fa fa-futbol"></i> Sports</a>
+                    <a href="#"><i class="fa fa-industry"></i> Construction</a>
+                    <a href="#"><i class="fa fa-coins"></i> Fintech</a>
+
+                </div>
+            </li>
+
+
+            <li class="mega">
+                On-Demand Developer <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Hire React Dev</a>
+                        <a href="#">Hire Node Dev</a>
+                        <a href="#">Hire Python Dev</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="mega">
+                Technologies <i class="fa fa-chevron-down .nav-arrow"></i></a>
+
+                <div class="mega-menu Technologies">
+
+
+                    <!-- Mobile Apps -->
+                    <div class="mega-column   ">
+                        <h4><i class="fa fa-mobile-screen"></i> Mobile Apps</h4>
+                        <a href="#"><i class="fa-brands fa-android"></i> Android</a>
+                        <a href="#"><i class="fa-brands fa-react"></i> React Native</a>
+                        <a href="#"><i class="fa-brands fa-apple"></i> iOS</a>
+                        <a href="#"><i class="fa-solid fa-code"></i> Flutter</a>
+                        <a href="#"><i class="fa-brands fa-swift"></i> Swift</a>
+                        <a href="#"><i class="fa-solid fa-k"></i> Kotlin</a>
+                        <a href="#"><i class="fa-solid fa-x"></i> Xamarin</a>
+                    </div>
+
+                    <!-- Ecommerce -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cart-shopping"></i> Ecommerce</h4>
+                        <a href="#"><i class="fa-brands fa-shopify"></i> Shopify</a>
+                        <a href="#"><i class="fa fa-store"></i> WooCommerce</a>
+                        <a href="#"><i class="fa-brands fa-magento"></i> Magento</a>
+                        <a href="#"><i class="fa-solid fa-bag-shopping"></i> BigCommerce</a>
+                        <a href="#"><i class="fa-solid fa-store"></i> Adobe Commerce</a>
+                        <a href="#"><i class="fa-solid fa-cart-plus"></i> Symphony</a>
+                    </div>
+
+                    <!-- CMS -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> CMS</h4>
+                        <a href="#"><i class="fa-brands fa-wordpress"></i> WordPress</a>
+                        <a href="#"><i class="fa fa-cube"></i> Drupal</a>
+                        <a href="#"><i class="fa fa-file"></i> Joomla</a>
+                        <a href="#"><i class="fa fa-database"></i> Sitecore</a>
+                        <a href="#"><i class="fa fa-server"></i> Umbraco</a>
+                        <a href="#"><i class="fa fa-building"></i> SharePoint</a>
+                        <a href="#"><i class="fa fa-cloud"></i> Pantheon</a>
+                        <a href="#"><i class="fa fa-code"></i> AEM Development</a>
+                    </div>
+
+                    <!-- Custom Development -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Custom Development</h4>
+                        <a href="#"><i class="fa-brands fa-php"></i> PHP</a>
+                        <a href="#"><i class="fa-brands fa-laravel"></i> Laravel</a>
+                        <a href="#"><i class="fa-brands fa-node-js"></i> NodeJS</a>
+                        <a href="#"><i class="fa-brands fa-python"></i> Python</a>
+                        <a href="#"><i class="fa-brands fa-js"></i> JavaScript</a>
+                        <a href="#"><i class="fa-brands fa-java"></i> Java</a>
+                        <a href="#"><i class="fa-solid fa-c"></i> C#</a>
+                        <a href="#"><i class="fa-solid fa-terminal"></i> Spring</a>
+                        <a href="#"><i class="fa-solid fa-code-branch"></i> ROR</a>
+                    </div>
+
+                    <!-- Full Stack -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Full Stack</h4>
+                        <a href="#">MEAN</a>
+                        <a href="#">MERN</a>
+                        <a href="#">Full Stack</a>
+                    </div>
+
+                    <!-- CRM -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> CRM</h4>
+                        <a href="#"><i class="fa fa-cloud"></i> ServiceNow</a>
+                        <a href="#"><i class="fa fa-building"></i> Odoo</a>
+                        <a href="#"><i class="fa-brands fa-salesforce"></i> Salesforce</a>
+                    </div>
+
+                    <!-- Games -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-gamepad"></i> Games</h4>
+                        <a href="#">Unity</a>
+                        <a href="#">Unreal</a>
+                        <a href="#">Maya</a>
+                    </div>
+
+                    <!-- Cloud -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cloud"></i> Cloud</h4>
+                        <a href="#"><i class="fa-brands fa-aws"></i> AWS</a>
+                        <a href="#"><i class="fa-brands fa-microsoft"></i> Azure</a>
+                        <a href="#"><i class="fa-brands fa-google"></i> Google Cloud</a>
+                        <a href="#"><i class="fa-solid fa-gears"></i> DevOps</a>
+                    </div>
+
+                    <!-- Other -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Other</h4>
+                        <a href="#">Golang</a>
+                        <a href="#">AR / VR</a>
+                    </div>
+
+                </div>
+
+            </li>
+
+            <li class="mega">
+                Success Stories <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Case Studies</a>
+                        <a href="#">Testimonials</a>
+                    </div>
+                </div>
+
+            </li>
+
+        </ul>
+
+        <a href="./contact-us-page.html" id="cont" type="button">Contact Us</a>
+
+    </div>
+
+<section class="crm-section">
+    <div class="crm-left">
+        <small>CRM SOFTWARE DEVELOPMENT</small>
+        <h1>Customized CRM<br>Development &<br>Implementation Services</h1>
+        <div class="features">
+            <div class="feature"><div class="feature-icon">⚙</div><p>Automated Lead Scoring</p></div>
+            <div class="feature"><div class="feature-icon">📊</div><p>AI Customer Analytics</p></div>
+            <div class="feature"><div class="feature-icon">🔁</div><p>Workflow Automation</p></div>
+            <div class="feature"><div class="feature-icon">📈</div><p>Data Visualization</p></div>
+            <div class="feature"><div class="feature-icon">🔒</div><p>GDPR Compliance</p></div>
+            <div class="feature"><div class="feature-icon">💾</div><p>Data Backup</p></div>
+        </div>
+        <div class="ratings">
+            <div class="rating-box"><span>Gartner</span><div class="stars">★★★★★ 5.0</div></div>
+            <div class="rating-box"><span>Clutch</span><div class="stars">★★★★☆ 4.6</div></div>
+            <div class="rating-box"><span>HubSpot</span><div class="stars">★★★★★ 5.0</div></div>
+        </div>
+    </div>
+
+    <div class="crm-right">
+        <div class="form-box">
+            <h2>Book Free Consultation</h2>
+            <p>Fill Out the Form and Our Experts Will Contact You Within 24 Hrs.</p>
+            <form>
+                <div class="form-row">
+                    <input type="text" placeholder="Full Name*" required>
+                    <input type="email" placeholder="Email*" required>
+                </div>
+                <div class="form-row">
+                    <input type="tel" placeholder="Phone Number*" required>
+                    <input type="text" placeholder="Company Name">
+                </div>
+                <div class="form-row">
+                    <textarea placeholder="Your Requirement*" required></textarea>
+                </div>
+                <button class="submit-btn">Submit Your Requirement!</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="stats-partners">
+    <div class="stats-box">
+        <div class="stat"><h2>50+</h2><p>In-House CRM Developers</p></div>
+        <div class="stat"><h2>70%</h2><p>Savings on Dev Costs</p></div>
+        <div class="stat"><h2>500+</h2><p>Solutions Delivered</p></div>
+    </div>
+
+    <div class="partners">
+        <h2>Partnered with Startups and <span>Fortune 500</span></h2>
+
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/nhs-logo.webp" alt="Virgin">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/airbub-logo.webp" alt="Airbnb">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/dukin-logo.webp" alt="Dunkin">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle">
+                
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg" alt="Microsoft">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/nhs-logo.webp" alt="Virgin">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/airbub-logo.webp" alt="Airbnb">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/dukin-logo.webp" alt="Dunkin">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="crm-section1">
+    <div class="container1">
+        
+        <div class="logos-grid1">
+            <div class="logo-item1"><img src="https://www.dotsquares.com/assets/service-images/service-award-cloud1.svg" alt="Forbes Member"></div>
+            <div class="logo-item1"><img src="https://www.dotsquares.com/assets/service-images/service-award-cloud2.svg" alt="Clutch Champion"></div>
+            <div class="logo-item1"><img src="https://www.dotsquares.com/assets/service-images/service-award-zoho3.svg" alt="Salesforce Partner"></div>
+            <div class="logo-item1"><img src="https://www.dotsquares.com/assets/service-images/service-award-zoho4.svg" alt="HubSpot Partner"></div>
+            <div class="logo-item wide1"><img src="https://www.dotsquares.com/assets/service-images/service-award-zoho5.svg" alt="Zoho Partner"></div>
+        </div>
+
+        <div class="content-side1">
+            <span class="sub-heading1">CRM SOLUTION</span>
+            <h1>Recognised For Excellence in CRM Development</h1>
+            <p>
+                Dotsquares, a recognised industry leader, is the preferred partner for Fortune 500 firms, 
+                SME agencies, and startups seeking access to the top 1% of developers. Our expertise 
+                lies in optimizing business interactions and enhancing customer relationships through 
+                custom CRM services and solutions.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<section class="services-section">
+    <div class="header-p">
+        <span class="subtitle">SERVICES</span>
+        <h2>Reshape Business Dynamics with our CRM Development Services</h2>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h3>Custom CRM Development</h3>
+            <p>Our CRM development services are designed to deliver flawless and bug-free CRM that align perfectly with your business requirements. We integrate powerful analytical tools into our CRM systems, enabling you to correlate customer data and access valuable insights.</p>
+            
+            <ul class="features">
+                <li>Powerful analytical tools for insights</li>
+                <li>Integration with existing systems</li>
+                <li>Flexible Features and Modular Options</li>
+                <li>Personalised User Dashboards</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>CRM Implementation</h3>
+            <p>Our highly skilled CRM developers specialize in delivering precise CRM implementation solutions. Whether deploying on-premise or in the cloud, our experts ensure reliable and seamless service delivery.</p>
+            
+            <ul class="features">
+                <li>End-to-end implementation services</li>
+                <li>Configuration based on requirements</li>
+                <li>Reliable deployment for engagement</li>
+                <li>Effective Report Generation</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>CRM Consulting</h3>
+            <p>Our team of CRM consultants will assist you at any stage of your CRM adoption journey. We work with you to select the best platform, develop the system, and optimize performance. Our consultants also analyze your business ecosystem, workflows, and limitations to create a strategy according to your needs.</p>
+            
+            <ul class="features">
+                <li>Assessment of current systems</li>
+                <li>Customized strategy aligned with goals</li>
+                <li>Advisory support throughout adoption</li>
+                <li>Recommendations on tools</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>CRM Integration</h3>
+            <p>Our dedicated CRM experts excel in integrating CRM software into your business-specific and third-party systems. We create unified systems with features such as pipeline analysis, task tracking, sales forecasting, detailed reporting, and more.</p>
+            
+            <ul class="features">
+                <li>Integration with third-party apps</li>
+                <li>API integration for data exchange</li>
+                <li>Real-time synchronization</li>
+                <li>Secure information flow</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>CRM Customization</h3>
+            <p>As a top-tiered CRM development company, our CRM specialists excel in customizing third-party CRM software to enhance your organization's efficiency and productivity. We offer dependable CRM customization services, optimizing your CRM to streamline processes, automate workflows, and maximize functionality.</p>
+            
+            <ul class="features">
+                <li>Advanced Reporting and Analytics</li>
+                <li>Scalability and Flexibility</li>
+                <li>Data-centric operational enhancements</li>
+                <li>Customer Journey Mapping</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>CRM Migration & Upgrade</h3>
+            <p>Our CRM software development team facilitates secure data migration and extraction from legacy systems. We handle every step of the CRM migration process, including risk analysis, testing, and tailoring the data import method.</p>
+            
+            <ul class="features">
+                <li>Upgrade to newer CRM versions</li>
+                <li>Migration to Different CRM system</li>
+                <li>Data cleansing and optimization</li>
+                <li>Risk analysis and testing</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Data Analytics and Insights</h3>
+            <p>Our experts help you leverage data analytics tools to provide businesses with valuable insights and actionable intelligence derived from CRM data.</p>
+            
+            <ul class="features">
+                <li>Proactive Decision-Making</li>
+                <li>Market Segmentation and Expansion</li>
+                <li>Comprehensive Performance Metrics</li>
+                <li>Enhanced Customer Retention</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>CRM Maintenance and Support</h3>
+            <p>Our CRM Maintenance and support service ensures your CRM system operates smoothly and efficiently over time. We offer proactive maintenance, regular patch updates, continuous improvements, and feature enhancements to optimize your CRM's performance and adaptability.</p>
+            
+            <ul class="features">
+                <li>Proactive maintenance services</li>
+                <li>Patch management and updates</li>
+                <li>Continuous improvement</li>
+                <li>Ongoing Support Services</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Security and Compliance Audits</h3>
+            <p>We produce CRM audits and assessments to ensure the CRM system complies with industry regulations and best practices, enhancing data security.</p>
+            
+            <ul class="features">
+                <li>Enhance Security Protocols</li>
+                <li>Risk Assessment and Mitigation</li>
+                <li>Data Encryption and Access Controls</li>
+                <li>Executive Reporting and Governance</li>
+            </ul>
+
+            <a href="./contest us page.html" class="arrow-btn">
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<div class="hero-section">
+
+    <div class="hero-left">
+        <h1>
+            Stay Ahead Of The Competition<br>
+            With Our CRM Development<br>
+            Services
+        </h1>
+
+        <a href="./contest us page.html" class="btn">
+            Schedule a consultation! →
+        </a>
+    </div>
+
+    <div class="hero-right">
+        <img src="https://www.dotsquares.com/assets/service-images/strip-servicess-crm.webp" alt="CRM Dashboard">
+    </div>
+
+</div>
+
+
+
+<div class="container2">
+    <h1 class="title1">CRM AS PER YOUR NEED</h1>
+    <h1 class="title2">Custom CRM Development</h1>
+    
+    <div class="card-grid2">
+        <div class="card2">
+            <div class="icon-container2">
+                <img src="https://www.dotsquares.com/assets/service-images/software1.svg" alt="CRM Icon" style="max-width: 200px;">
+            </div>
+            
+            <h2 class="card-title2">Build a new CRM</h2>
+            
+            <ul class="features-list2">
+                <li>Develop a CRM tailored to your business needs.</li>
+                <li>Seamlessly integrate with existing tools for better productivity.</li>
+                <li>Create an intuitive interface that requires minimal training for users.</li>
+                <li>Implement robust security measures to protect customer data.</li>
+                <li>Automate tasks like data entry, email marketing, and lead tracking to boost efficiency.Strengthen security protocols to protect against new threats.</li>
+                <li>Provide powerful reporting tools for insightful analytics and performance metrics.Build a new CRM</li>
+            </ul>
+        </div>
+
+        <div class="card2">
+            <div class="icon-container2">
+                <img src="https://www.dotsquares.com/assets/service-images/software2.svg" alt="CRM Icon" style="max-width: 200px;">
+            </div>
+            
+            <h2 class="card-title2">Enhance your Existing CRM</h2>
+            
+            <ul class="features-list2">
+                <li>Add missing features to enhance CRM functionality.</li>
+                <li>Update the user interface for better usability and modern aesthetics.</li>
+                <li>Implement tools to maintain data accuracy and cleanliness.</li>
+                <li>Enhance mobile access and functionality for any device.</li>
+                <li>Strengthen security protocols to protect against new threats.</li>
+                <li>Provide updated training materials and enhanced support for users.</li>
+            </ul>
+        </div>
+
+        <div class="card2">
+            <div class="icon-container2">
+                <img src="https://www.dotsquares.com/assets/service-images/software3.svg" alt="CRM Icon" style="max-width: 200px;">
+            </div>
+            
+            <h2 class="card-title2">Advanced CRM solutions</h2>
+            
+            <ul class="features-list2">
+                <li>Use AI to predict customer behavior, automate decisions, and personalize interactions.</li>
+                <li>Implement blockchain for data integrity and secure transactions.</li>
+                <li>Utilize advanced analytics for customer insights and trend analysis.</li>
+                <li>Offer a cloud-based CRM for better scalability, flexibility, and remote access.</li>
+                <li>Develop custom APIs for unique integrations, enhancing connectivity.</li>
+                <li>Connect CRM with IoT devices for real-time data collection.</li>
+            </ul>
+        </div>
+    </div>
+
+    <a href="./contest us page.html" class="cta-button2">Get a Free Estimate!</a>
+</div>
+
+
+
+<section class="hero-container">
+    <div class="content-side">
+        <span class="brand-label">SALESFORCE</span>
+        <h1>Salesforce CRM Solutions</h1>
+        <p>
+            Salesforce CRM is a powerful and user-friendly platform known for its 
+            exceptional adaptability. Whether you want to boost sales, nurture leads, 
+            or improve customer relationships, our experts create **Salesforce** CRM 
+            solutions specifically designed for your business to streamline your 
+            workflow and automate tasks.
+        </p>
+
+        <ul class="features-list">
+            <li><span class="icon">→</span> Customizable Dashboards</li>
+            <li><span class="icon">→</span> Advanced Analytics</li>
+            <li><span class="icon">→</span> Integration Capabilities</li>
+            <li><span class="icon">→</span> Automation Tools</li>
+        </ul>
+
+        <a href="./contest us page.html" class="btn-learn">Learn More</a>
+    </div>
+
+    <div class="image-side">
+        <img src="https://www.dotsquares.com/assets/service-images/salesforce-righ1.webp" alt="Salesforce Dashboard" class="main-img">
+       
+    </div>
+</section>
+
+<section class="crm-container">
+        <div class="image-section">
+            <img src="https://www.dotsquares.com/assets/service-images/salesforce-righ2.webp" alt="HubSpot Dashboard" class="dashboard-img">
+        </div>
+
+        <div class="content-section">
+            <h4 class="brand-name">HUBSPOT</h4>
+            <h1 class="main-title">HubSpot CRM Solutions</h1>
+            <p class="description">
+                HubSpot CRM is a powerful and user-friendly platform known for its exceptional adaptability. Whether you want to boost sales, nurture leads, or improve customer relationships, our experts creates HubSpot CRM solutions specifically designed for your business to streamline your workflow and automate tasks.
+            </p>
+
+            <ul class="features-list">
+                <li><span class="arrow">➔</span> Effortless Contact Management</li>
+                <li><span class="arrow">➔</span> Stay Informed with Email Tracking</li>
+                <li><span class="arrow">➔</span> Marketing Automation</li>
+                <li><span class="arrow">➔</span> Sales Pipeline Management</li>
+            </ul>
+
+            <a href="./contest us page.html" class="cta-button">Learn More</a>
+        </div>
+</section>
+
+<section class="crm-section">
+
+    <!-- LEFT -->
+    <div class="crm-left">
+        <small>ZOHO</small>
+        <h1>ZOHO CRM SOLUTIONS</h1>
+        <p>
+            Zoho CRM empowers small and medium businesses to achieve more with
+            its user-friendly and robust features designed to boost sales and
+            simplify workflows.
+        </p>
+
+        <ul>
+            <li><span>→</span> Gain real-time insights</li>
+            <li><span>→</span> Effortless Integrations</li>
+            <li><span>→</span> Automate Repetitive Tasks</li>
+            <li><span>→</span> Improve Sales Forecasting</li>
+        </ul>
+
+        <div class="crm-btn">
+            <a href="./contest us page.html">Learn More</a>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="crm-right">
+        <!-- APNI IMAGE KA PATH YAHA LAGAYE -->
+        <img src="https://www.dotsquares.com/assets/service-images/salesforce-righ3.webp" alt="Zoho CRM Dashboard">
+    </div>
+</section>
+
+
+
+<section class="advantages">
+    <div class="small-title">UNMATCHED EXPERTISE</div>
+    <h1>Advantages of Hiring Developers from Dotsquares</h1>
+
+    <div class="adv-cards">
+
+        <!-- Card 1 -->
+        <div class="adv-card">
+            <div class="adv-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+                </svg>
+            </div>
+            <h3>Enterprise-Grade Security</h3>
+            <p>
+                ISO 27001: Airtight contracts, compliance, frameworks, secure infrastructure.
+            </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="adv-card">
+            <div class="adv-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <path d="M3 12h18M12 3v18"/>
+                </svg>
+            </div>
+            <h3>Speed Without Compromise</h3>
+            <p>
+                See top candidates for free in 10 days, onboard in 14 days – rapid hiring and scaling without sacrificing quality.
+            </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="adv-card">
+            <div class="adv-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M5.5 21a6.5 6.5 0 0113 0"/>
+                </svg>
+            </div>
+            <h3>Elite Talent, Proven Quality</h3>
+            <p>
+                100,000+ monthly applications. Only the top 1% make it. Technical excellence and cultural alignment guaranteed.
+            </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="adv-card">
+            <div class="adv-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M2 12h20M12 2a15 15 0 010 20"/>
+                </svg>
+            </div>
+            <h3>In-House AI Academy</h3>
+            <p>
+                Continuous upskilling in AI, prompt engineering, and emerging tech – battle-ready devs.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="hire-btn">
+        <a href="./contest us page.html">Hire Now</a>
+    </div>
+</section>
+
+
+  <!-- main footer -->
+   <footer class="ds-footer">
+
+  <!-- NEWSLETTER -->
+  <div class="ds-newsletter">
+    <div class="ds-left">
+      <h2>Get insights from<br>the experts</h2>
+    </div>
+
+    <div class="ds-subscribe">
+      <input type="email" id="emailInput" placeholder="Enter your mail id" required>
+      <button type="button" id="subscribeBtn">Subscribe ✉</button>
+    </div>
+    <p id="msg" class="sub-msg"></p>
+
+
+      <label class="ds-checkbox">
+        <input type="checkbox" style="width: 17px; height: 17px;">
+        I agree to receive promotional emails.
+        <a href="#">Privacy Policy</a>
+      </label>
+    </div>
+  </div>
+
+  <div class="ds-divider"></div>
+
+  <!-- OFFICES -->
+  <div class="ds-grid">
+
+    <div class="ds-office">
+      <span>support@infinoappdevelopment.com</span>
+    </div>
+
+    
+
+    <div class="ds-india">
+      <h2>PRATAP NAGAR, JAIPUR</h2>
+      <p>Rajasthan , INDIA</p>
+      <span>+91 76900 44222</span>
+      <h4>Job & Internship</h4>
+      
+    </div>
+
+  </div>
+
+
+<!-- BOTTOM FOOTER -->
+<div class="site-footer">
+
+  <div class="footer-top">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-content">
+
+    <div class="footer-left">
+      <div class="footer-links">
+        <a href="#">Terms</a> |
+        <a href="#">Privacy</a> |
+        <a href="#">Conditions</a>
+      </div>
+
+      <p>Registered in England & Wales No.: 04381390</p>
+      <p>Dotsquares® is a registered trademark.</p>
+    </div>
+
+    <div class="footer-right">
+      <img src="https://via.placeholder.com/120x60?text=ISO" alt="">
+      <img src="https://via.placeholder.com/120x60?text=Secure" alt="">
+    </div>
+
+  </div>
+</div>
+</footer>
+</body>
+</html>

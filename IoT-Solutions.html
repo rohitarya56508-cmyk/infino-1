@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Custom IoT Development</title>
+    <script src="https://kit.fontawesome.com/0d3b90765a.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/footer.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            /* background:#0b0b0b; */
+            color: #fff;
+
+
+        }
+
+        /* ===== MAIN SECTION ===== */
+        .hero {
+            max-width: 1400px;
+            background-color: #000;
+            margin: auto;
+            padding: 80px 60px;
+            display: flex;
+            gap: 60px;
+        }
+
+        /* ===== LEFT CONTENT ===== */
+        .hero-left {
+            width: 55%;
+        }
+
+        .hero-left small {
+            color: #ff7a18;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .hero-left h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin: 20px 0 30px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+
+        .icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #1c1c1c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #ff7a18;
+        }
+
+        /* ===== RATINGS ===== */
+        .ratings {
+            margin-top: 40px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .rating-box span {
+            font-weight: bold;
+        }
+
+        .stars {
+            color: #ffb400;
+        }
+
+        /* ===== RIGHT FORM ===== */
+        .hero-right {
+            width: 45%;
+            background: #000;
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .hero-right h2 {
+            color: #ff7a18;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .hero-right p {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #ff7a18;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            color: #fff;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #e56a10;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:900px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-left,
+            .hero-right {
+                width: 100%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        /* ===== STATS BOX ===== */
+        .stats-box {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 45px 40px;
+            position: absolute;
+            margin-top: -60px;
+            margin-left: 100px;
+        }
+
+        /* ===== EACH ITEM ===== */
+        .stat-item {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 0 30px;
+        }
+
+        .stat-item:not(:last-child) {
+            border-right: 1px solid #ddd;
+        }
+
+        /* NUMBER */
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #f57c00;
+            line-height: 1;
+        }
+
+        /* TEXT */
+        .stat-text {
+            font-size: 16px;
+            color: #222;
+            line-height: 1.4;
+        }
+
+
+
+        /* PARTNERS MARQUEE ANIMATION */
+        .partners {
+            text-align: center;
+            margin-top: 110px;
+            overflow: hidden;
+        }
+
+        .partners h2 {
+            color: black;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .partners span {
+            color: #ff8a1f;
+        }
+
+        /* Marquee Container */
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            mask-image: linear-gradient(to right, hsl(0 0% 0% / 0), hsl(0 0% 0% / 1) 10%, hsl(0 0% 0% / 1) 90%, hsl(0 0% 0% / 0));
+        }
+
+        .marquee-content {
+            display: flex;
+            flex-shrink: 0;
+            gap: 40px;
+            padding: 20px 0;
+            align-items: center;
+            justify-content: space-around;
+            min-width: 100%;
+            animation: scroll 40s linear infinite;
+        }
+
+        .marquee-content img {
+            height: 40px;
+            width: auto;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+
+        .marquee-content img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Animation Keyframes */
+        @keyframes scroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+
+            /* Halfway because content is duplicated */
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:992px) {
+            .crm-section {
+                flex-direction: column;
+                padding: 40px 20px 100px;
+            }
+
+            .crm-left,
+            .crm-right {
+                width: 100%;
+            }
+
+            .stats-box {
+                flex-direction: column;
+                gap: 25px;
+                margin-top: 0;
+                position: static;
+                margin-left: 0;
+            }
+
+            .stat::after {
+                display: none;
+            }
+
+            .crm-left h1 {
+                font-size: 32px;
+            }
+        }
+
+
+        
+
+        /* ===== AWARDS SECTION ===== */
+        .awards-section {
+            background-color: rgb(240, 238, 238);
+            width: 100%;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .awards-section small {
+            color: #ff7a18;
+            font-weight: 600;
+            letter-spacing: 1px;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .awards-section h1 {
+            font-size: 44px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 20px;
+        }
+
+        .awards-section p {
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* ===== LOGOS ===== */
+        .awards-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .awards-logos img {
+            max-height: 80px;
+            object-fit: contain;
+            filter: grayscale(0%);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:768px) {
+            .awards-section h1 {
+                font-size: 32px;
+            }
+
+            .awards-section p {
+                font-size: 16px;
+            }
+
+            .awards-logos {
+                gap: 25px;
+            }
+
+            .awards-logos img {
+                max-height: 60px;
+            }
+        }
+
+
+
+
+        .services-section {
+            background-color: white;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 10px;
+            padding: 0;
+        }
+
+        .header-p {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .subtitle {
+            color: #ff6b00;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 17px;
+
+        }
+
+        .header-p h2 {
+            font-size: 32px;
+            margin-top: 10px;
+            color: #ffffff;
+        }
+
+        .container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Card Styling */
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 30px;
+            width: 360px;
+            position: relative;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 70px;
+            height: 5px;
+            background: #ff6b00;
+            transition: width 0.9s ease-out;
+            margin-top: 10px;
+        }
+
+        .card:hover::before {
+            width: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Feature List */
+        .card .features {
+            display: block;
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            background: linear-gradient(to right, #ffeadb, #fff9f5);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* Circular Arrow Button */
+        .arrow-btn {
+            width: 50px;
+            height: 50px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-left: auto;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .arrow-btn:hover {
+            background-color: #000;
+            color: #fff;
+            border-color: #000;
+        }
+
+
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            max-width: 1250px;
+            height: 450px;
+            margin: 40px auto;
+            background: #000;
+            border-radius: 20px;
+            padding: 70px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* LEFT CONTENT */
+        .hero-left {
+            width: 55%;
+        }
+
+        .hero-left h1 {
+            color: #fff;
+            font-size: 48px;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        .hero-left .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ff8c1a;
+            color: #fff;
+            padding: 16px 28px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .hero-left .btn:hover {
+            background: #e67600;
+        }
+
+        /* RIGHT IMAGE */
+        .hero-right {
+            width: 45%;
+            text-align: right;
+        }
+
+        .hero-right img {
+            max-width: 100%;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:900px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 30px;
+            }
+
+            .hero-left,
+            .hero-right {
+                width: 100%;
+            }
+
+            .hero-left h1 {
+                font-size: 36px;
+            }
+
+            .hero-right {
+                margin-top: 40px;
+            }
+        }
+
+
+
+
+        /* ================= HERO SECTION ================= */
+        .hero-box {
+            max-width: 1200px;
+            height: 350px;
+            margin: auto;
+            background: #000;
+            border-radius: 20px;
+            padding: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            margin-top: 100px;
+        }
+
+        /* LEFT CONTENT */
+        .hero-content {
+            width: 50%;
+            color: #fff;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.3;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ff8a1d;
+            color: #fff;
+            text-decoration: none;
+            padding: 16px 28px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .hero-btn span {
+            font-size: 22px;
+        }
+
+        /* RIGHT IMAGE */
+        .hero-image {
+            width: 45%;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 14px;
+        }
+
+
+
+        /* ===== SECTION ===== */
+        .iot-section {
+            background-color: rgb(243, 241, 241);
+            max-width: 1400px;
+            margin: auto;
+            padding: 70px 80px;
+            display: flex;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        /* ===== LEFT CONTENT ===== */
+        .iot-left {
+            width: 40%;
+        }
+
+        .iot-left small {
+            color: #ff7a18;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .iot-left h2 {
+            color: black;
+            font-size: 42px;
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        .iot-left p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        /* ===== RIGHT CARDS ===== */
+        .iot-right {
+            width: 60%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .card1 {
+            background: #ffffff;
+            color: black;
+            border: 1px solid #e5e5e5;
+            border-radius: 14px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .card1::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 6px;
+            background: #ff7a18;
+            border-radius: 0 0 14px 14px;
+        }
+
+        .card1 h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card1 p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:992px) {
+            .iot-section {
+                flex-direction: column;
+                padding: 40px 20px;
+            }
+
+            .iot-left,
+            .iot-right {
+                width: 100%;
+            }
+        }
+
+        @media(max-width:600px) {
+            .iot-right {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        /* ===== SECTION ===== */
+        .iot-section3 {
+            background-color: rgb(243, 241, 241);
+            max-width: 1400px;
+            margin: auto;
+            padding: 70px 40px;
+            text-align: center;
+
+        }
+
+        /* top small heading */
+        .iot-section3 small {
+            color: #ff7a18;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* main heading */
+        .iot-section3 h2 {
+            color: black;
+            font-size: 42px;
+            margin: 15px 0 50px;
+            font-weight: 800;
+        }
+
+        /* ===== CARD GRID ===== */
+        .iot-grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /* ===== CARD ===== */
+        .iot-card3 {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .iot-card3:hover {
+            transform: translateY(-8px);
+        }
+
+        /* image */
+        .iot-card3 img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        /* content */
+        .iot-content3 {
+            padding: 25px;
+        }
+
+        .iot-content3 h3 {
+            color: black;
+            font-size: 26px;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .iot-content3 p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:992px) {
+            .iot-grid3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .iot-grid3 {
+                grid-template-columns: 1fr;
+            }
+
+            .iot-section3 h2 {
+                font-size: 32px;
+            }
+        }
+
+
+        .hero2 {
+            color: black;
+            margin-top: 150px;
+        }
+
+
+
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 12px 22px;
+            border: none;
+            background: #eee;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: #000;
+        }
+
+        .tab-btn.active {
+            background: #000;
+            color: #fff;
+        }
+
+        .tech-content {
+            display: none;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .tech-content.active {
+            display: flex;
+        }
+
+        .tech-box {
+            background: #000000;
+            padding: 18px 22px;
+            border-radius: 12px;
+            min-width: 160px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+
+        .tech-box img {
+            width: 50px;
+            height: 50px;
+            margin-left: 30px;
+        }
+
+        .tech-section small {
+            color: #ff7a18;
+            margin-left: 480px;
+            font-size: 20px;
+        }
+
+        .tech-section h1 {
+            color: black;
+            margin-left: 150px;
+            margin-top: 20px;
+        }
+
+        .tech-section {
+            margin-top: 50px;
+        }
+
+        .tech-section p {
+            color: black;
+            margin-left: 300px;
+            margin-top: 20px;
+        }
+
+
+
+        /* ===== HERO SECTION ===== */
+        .hero3 {
+            background-color: black;
+            /* min-height:70vh; */
+            height: 400px;
+            display: flex;
+            align-items: center;
+            padding: 80px 100px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 50px;
+        }
+
+        /* LEFT CONTENT */
+        .hero-left3 {
+            width: 55%;
+            z-index: 2;
+        }
+
+        .hero-left3 h1 {
+            color: rgb(255, 255, 255);
+            font-size: 52px;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        .hero-left33 h1 span {
+            display: block;
+        }
+
+        .hero-left3 button {
+            background: #f58220;
+            border: none;
+            color: #fff;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* RIGHT IMAGE */
+        .hero-right3 {
+            width: 45%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-right3 img {
+            width: 700px;
+            max-width: 600px;
+            border-radius: 12px;
+            margin-left: 50px;
+            margin-top: 40px;
+        }
+
+        /* DECOR LINES */
+        .line3 {
+            position: absolute;
+            background: #fff;
+            opacity: 0.7;
+        }
+
+        .line.l13 {
+            width: 60px;
+            height: 4px;
+            top: 180px;
+            right: 520px;
+        }
+
+        .line.l23 {
+            width: 80px;
+            height: 4px;
+            top: 200px;
+            right: 520px;
+        }
+
+        .line.l33 {
+            width: 60px;
+            height: 4px;
+            top: 220px;
+            right: 520px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:992px) {
+            .hero3 {
+                flex-direction: column;
+                padding: 60px 30px;
+                text-align: center;
+            }
+
+            .hero-left3,
+            .hero-right3 {
+                width: 100%;
+            }
+
+            .hero-left3 h1 {
+                font-size: 38px;
+            }
+        }
+
+
+
+        /* Section */
+        .achievements-section {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Heading */
+        .achievements-section h5 {
+            text-align: center;
+            color: #ff7a00;
+            letter-spacing: 2px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .achievements-section h2 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .achievements-section p {
+            text-align: center;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 15px;
+        }
+
+        /* Logos Grid */
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+            background: #fff;
+            border: 1px solid #eee;
+        }
+
+        .logo-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo-box img {
+            max-width: 70px;
+            max-height: 40px;
+            object-fit: contain;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .achievements-section h2 {
+                font-size: 24px;
+            }
+        }
+
+        /* Mobile Menu Styles */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 15px 20px;
+                position: relative;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: black;
+                flex-direction: column;
+                padding: 20px 0;
+                z-index: 1000;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 10px 0;
+            }
+            .mega-menu, .industries-menu {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                background-color: #111;
+                grid-template-columns: 1fr;
+            }
+            .mega-menu.Technologies {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <span>IND <span style="color: white;">+91 76900 44222</span></span>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+
+        <div class="logo">
+            <img src="C:\Users\Admin\Downloads\Untitled_design__8_-removebg-preview.png" alt="" width="60px">
+        </div>
+        <div class="small logo">
+          <h3>Infino</h3>
+        </div>
+
+        <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+            <div></div><div></div><div></div>
+        </div>
+
+        <ul class="nav-links">
+
+            <li class="mega">
+                Services <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu">
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Design & Development</h4>
+                        <a href="#">Website Development</a>
+                        <a href="./Mobile.html">Mobile App Development</a>
+                        <a href="./E-Commerce.html">E-commerce Development</a>
+                        <a href="#">Software Development</a>
+                        <a href="#">Game Development</a>
+                        <a href="./Bespoke-Development.html">Bespoke Development</a>
+                        <a href="./API-Development.html">API Development</a>
+                        <a href="./Custom-Software-Integration.html">Custom Software Integration</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cogs"></i> Enterprise Services</h4>
+                        <a href="./CRM-Solutions.html">CRM Solutions</a>
+                        <a href="./cloud-solution.html">Cloud Solutions</a>
+                        <a href="./IoT-Solutions.html">IoT Solutions</a>
+                        <a href="./Data-Engineering.html">Data Engineering</a>
+                        <a href="#">AI / ML</a>
+                        <a href="#">Salesforce</a>
+                        <a href="./HubSpot.html">HubSpot</a>
+                        <a href="#">Zoho</a>
+                        <a href="#">MS Dynamics</a>
+                        <a href="#">ServiceNow</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-headset"></i> Support Services</h4>
+                        <a href="./support-services.html"> Services</a>
+                        <a href="./Hosting.html">Hosting</a>
+                        <a href="./Server-Support.html">Server Support</a>
+                        <a href="#">Development Support</a>
+                        <a href="./Staff-Augmentation.html">Staff Augmentation</a>
+                        <a href="./digital-fulfilment.html">Digital Fulfillment</a>
+                        <a href="./itsupportsearvices.html">IT Support Services</a>
+                        <a href="#">DevOps</a>
+                        <a href="#">QA & Testing</a>
+                    </div>
+
+                    <div class="mega-column">
+                        <h4><i class="fa fa-bullhorn"></i> Digital Marketing</h4>
+                        <a href="#">Search Engine Optimization</a>
+                        <a href="#">Social Media Marketing</a>
+                        <a href="#">Pay Per Click</a>
+                        <a href="#">ORM</a>
+                        <a href="#">Performance Optimization</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Cloud <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="./Aws.html">AWS</a>
+                        <a href="#">Azure</a>
+                        <a href="#">Google Cloud</a>
+                        <a href="#">DevOps</a>
+                    </div>
+                </div>
+            </li>
+
+
+            <li class="mega">
+                Data & AI <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu small">
+
+                    <!-- DATA COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> Data</h4>
+
+                        <a href="#">Strategy Consulting</a>
+                        <a href="#">Processing</a>
+                        <a href="#">Governance Solution</a>
+                        <a href="#">Storage Solution</a>
+                        <a href="#">Quality Management</a>
+                        <a href="#">Modelling Design</a>
+                        <a href="#">Architecture</a>
+                        <a href="#">Analytics & Visualization</a>
+                        <a href="#">Cloud Data Migration</a>
+                    </div>
+
+                    <!-- AI COLUMN -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-microchip"></i> AI</h4>
+
+                        <a href="#">Custom AI Development</a>
+                        <a href="#">AI Consulting Strategy</a>
+                        <a href="#">AI Business Intelligence</a>
+                        <a href="#">Large Language Models Solutions</a>
+                        <a href="#">AI Personalized Customer Experience</a>
+                        <a href="#">Blockchain</a>
+                    </div>
+
+                </div>
+            </li>
+
+            <li class="mega">
+                Security <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu Security  ">
+                    <div class="mega-column">
+                        <a href="#">PKI (Public Key Infrastructure)</a>
+                        <a href="#">Web Application Security</a>
+                        <a href="#">Mobile Application Services</a>
+                        <a href="#">API Security</a>
+                        <a href="#">Cloud Security Services</a>
+                        <a href="#">Network Penetration Testing</a>
+                    </div>
+            </li>
+
+            <li class="mega">
+                Industries <i class="fa fa-chevron-down .nav-arrow"></i>
+
+                <div class="mega-menu industries-menu">
+
+                    <a href="#"><i class="fa fa-plane"></i> Travel & Hospitality</a>
+                    <a href="#"><i class="fa fa-home"></i> Mortgage & Lending</a>
+                    <a href="#"><i class="fa fa-money-bill"></i> Finance</a>
+                    <a href="#"><i class="fa fa-graduation-cap"></i> E-Learning & Education</a>
+                    <a href="#"><i class="fa fa-building"></i> Real Estate</a>
+
+                    <a href="#"><i class="fa fa-film"></i> Media & Entertainment</a>
+                    <a href="#"><i class="fa fa-coffee"></i> Food & Beverage</a>
+                    <a href="#"><i class="fa fa-university"></i> Banking & Payment</a>
+                    <a href="#"><i class="fa fa-tint"></i> Oil & Gas</a>
+                    <a href="#"><i class="fa fa-heart"></i> Healthcare</a>
+
+                    <a href="#"><i class="fa fa-truck"></i> Logistics</a>
+                    <a href="#"><i class="fa fa-car"></i> Automotive</a>
+                    <a href="#"><i class="fa fa-plane-departure"></i> Aviation</a>
+                    <a href="#"><i class="fa fa-book"></i> Publishing</a>
+                    <a href="#"><i class="fa fa-shopping-cart"></i> Retail / FMCG</a>
+
+                    <a href="#"><i class="fa fa-bolt"></i> Energy & Utilities</a>
+                    <a href="#"><i class="fa fa-futbol"></i> Sports</a>
+                    <a href="#"><i class="fa fa-industry"></i> Construction</a>
+                    <a href="#"><i class="fa fa-coins"></i> Fintech</a>
+
+                </div>
+            </li>
+
+
+            <li class="mega">
+                On-Demand Developer <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Hire React Dev</a>
+                        <a href="#">Hire Node Dev</a>
+                        <a href="#">Hire Python Dev</a>
+                    </div>
+                </div>
+            </li>
+
+            <li class="mega">
+                Technologies <i class="fa fa-chevron-down .nav-arrow"></i></a>
+
+                <div class="mega-menu Technologies">
+
+
+                    <!-- Mobile Apps -->
+                    <div class="mega-column   ">
+                        <h4><i class="fa fa-mobile-screen"></i> Mobile Apps</h4>
+                        <a href="#"><i class="fa-brands fa-android"></i> Android</a>
+                        <a href="#"><i class="fa-brands fa-react"></i> React Native</a>
+                        <a href="#"><i class="fa-brands fa-apple"></i> iOS</a>
+                        <a href="#"><i class="fa-solid fa-code"></i> Flutter</a>
+                        <a href="#"><i class="fa-brands fa-swift"></i> Swift</a>
+                        <a href="#"><i class="fa-solid fa-k"></i> Kotlin</a>
+                        <a href="#"><i class="fa-solid fa-x"></i> Xamarin</a>
+                    </div>
+
+                    <!-- Ecommerce -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cart-shopping"></i> Ecommerce</h4>
+                        <a href="#"><i class="fa-brands fa-shopify"></i> Shopify</a>
+                        <a href="#"><i class="fa fa-store"></i> WooCommerce</a>
+                        <a href="#"><i class="fa-brands fa-magento"></i> Magento</a>
+                        <a href="#"><i class="fa-solid fa-bag-shopping"></i> BigCommerce</a>
+                        <a href="#"><i class="fa-solid fa-store"></i> Adobe Commerce</a>
+                        <a href="#"><i class="fa-solid fa-cart-plus"></i> Symphony</a>
+                    </div>
+
+                    <!-- CMS -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> CMS</h4>
+                        <a href="#"><i class="fa-brands fa-wordpress"></i> WordPress</a>
+                        <a href="#"><i class="fa fa-cube"></i> Drupal</a>
+                        <a href="#"><i class="fa fa-file"></i> Joomla</a>
+                        <a href="#"><i class="fa fa-database"></i> Sitecore</a>
+                        <a href="#"><i class="fa fa-server"></i> Umbraco</a>
+                        <a href="#"><i class="fa fa-building"></i> SharePoint</a>
+                        <a href="#"><i class="fa fa-cloud"></i> Pantheon</a>
+                        <a href="#"><i class="fa fa-code"></i> AEM Development</a>
+                    </div>
+
+                    <!-- Custom Development -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-code"></i> Custom Development</h4>
+                        <a href="#"><i class="fa-brands fa-php"></i> PHP</a>
+                        <a href="#"><i class="fa-brands fa-laravel"></i> Laravel</a>
+                        <a href="#"><i class="fa-brands fa-node-js"></i> NodeJS</a>
+                        <a href="#"><i class="fa-brands fa-python"></i> Python</a>
+                        <a href="#"><i class="fa-brands fa-js"></i> JavaScript</a>
+                        <a href="#"><i class="fa-brands fa-java"></i> Java</a>
+                        <a href="#"><i class="fa-solid fa-c"></i> C#</a>
+                        <a href="#"><i class="fa-solid fa-terminal"></i> Spring</a>
+                        <a href="#"><i class="fa-solid fa-code-branch"></i> ROR</a>
+                    </div>
+
+                    <!-- Full Stack -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Full Stack</h4>
+                        <a href="#">MEAN</a>
+                        <a href="#">MERN</a>
+                        <a href="#">Full Stack</a>
+                    </div>
+
+                    <!-- CRM -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-database"></i> CRM</h4>
+                        <a href="#"><i class="fa fa-cloud"></i> ServiceNow</a>
+                        <a href="#"><i class="fa fa-building"></i> Odoo</a>
+                        <a href="#"><i class="fa-brands fa-salesforce"></i> Salesforce</a>
+                    </div>
+
+                    <!-- Games -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-gamepad"></i> Games</h4>
+                        <a href="#">Unity</a>
+                        <a href="#">Unreal</a>
+                        <a href="#">Maya</a>
+                    </div>
+
+                    <!-- Cloud -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-cloud"></i> Cloud</h4>
+                        <a href="#"><i class="fa-brands fa-aws"></i> AWS</a>
+                        <a href="#"><i class="fa-brands fa-microsoft"></i> Azure</a>
+                        <a href="#"><i class="fa-brands fa-google"></i> Google Cloud</a>
+                        <a href="#"><i class="fa-solid fa-gears"></i> DevOps</a>
+                    </div>
+
+                    <!-- Other -->
+                    <div class="mega-column">
+                        <h4><i class="fa fa-layer-group"></i> Other</h4>
+                        <a href="#">Golang</a>
+                        <a href="#">AR / VR</a>
+                    </div>
+
+                </div>
+
+            </li>
+
+            <li class="mega">
+                Success Stories <i class="fa fa-chevron-down .nav-arrow"></i>
+                <div class="mega-menu On-Demand ">
+                    <div class="mega-column">
+                        <a href="#">Case Studies</a>
+                        <a href="#">Testimonials</a>
+                    </div>
+                </div>
+
+            </li>
+
+        </ul>
+
+        <a href="./contact-us-page.html" id="cont" type="button">Contact Us</a>
+
+    </div>
+
+
+    <section class="hero">
+
+        <!-- LEFT -->
+        <div class="hero-left">
+            <small>SMART, SECURE, AND SCALABLE</small>
+            <h1>Custom IoT Development Solutions for Modern Enterprises</h1>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="icon">⚙️</div>
+                    Customizable IoT Solutions
+                </div>
+                <div class="feature">
+                    <div class="icon">🛡️</div>
+                    Advance Security Protocols
+                </div>
+                <div class="feature">
+                    <div class="icon">☁️</div>
+                    Cloud-Based IoT Platforms
+                </div>
+                <div class="feature">
+                    <div class="icon">🔗</div>
+                    Robust API Integrations
+                </div>
+                <div class="feature">
+                    <div class="icon">📡</div>
+                    Scalable Network Architectures
+                </div>
+                <div class="feature">
+                    <div class="icon">🤖</div>
+                    AI-Driven IoT Solutions
+                </div>
+            </div>
+
+            <div class="ratings">
+                <div class="rating-box">
+                    <span>Gartner</span><br>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <div class="rating-box">
+                    <span>Clutch</span><br>
+                    <span class="stars">★★★★☆</span>
+                </div>
+                <div class="rating-box">
+                    <span>HubSpot</span><br>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <div class="rating-box">
+                    <span>Salesforce</span><br>
+                    <span class="stars">★★★★★</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="hero-right">
+            <h2>Book Free Consultation</h2>
+            <p>Fill Out the Form and Our Experts Will Contact You Within 24 Hrs.</p>
+
+            <div class="form-row">
+                <input type="text" placeholder="Full Name*">
+                <input type="email" placeholder="Email*">
+            </div>
+
+            <div class="form-row">
+                <input type="text" placeholder="Phone Number*">
+                <input type="text" placeholder="Company Name">
+            </div>
+
+            <textarea placeholder="Your Requirement*"></textarea>
+
+            <button>Submit Your Requirement!</button>
+        </div>
+
+    </section>
+
+
+
+    <div class="stats-box">
+
+        <div class="stat-item">
+            <div class="stat-number">30+</div>
+            <div class="stat-text">
+                In-House IoT Developers
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-number">70%</div>
+            <div class="stat-text">
+                Average Savings on<br>Development Costs
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-number">250+</div>
+            <div class="stat-text">
+                Projects Delivered
+            </div>
+        </div>
+
+    </div>
+
+    <div class="partners">
+        <h2>Partnered with Startups and <span>Fortune 500</span></h2>
+
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg"
+                    alt="Microsoft">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/nhs-logo.webp" alt="Virgin">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/airbub-logo.webp" alt="Airbnb">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/dukin-logo.webp" alt="Dunkin">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle">
+
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg"
+                    alt="Microsoft">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/nhs-logo.webp" alt="Virgin">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/airbub-logo.webp" alt="Airbnb">
+                <img src="https://www.dotsquares.com/assets/uploads/client_logo/dukin-logo.webp" alt="Dunkin">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg" alt="IBM">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle">
+            </div>
+        </div>
+    </div>
+
+
+
+    <section class="awards-section">
+
+        <small>EXCELLENCE AWARDS</small>
+
+        <h1>Recognised for Excellence in IoT Development</h1>
+
+        <p>
+            We are recognized as an industry leader, partnering with Fortune 500 firms,
+            SMEs, agencies, and startups to deliver cutting-edge technology solutions
+            that drive business success.
+        </p>
+
+        <div class="awards-logos">
+            <img src="https://www.dotsquares.com/_next/image?url=%2Fassets%2Fservice-award1.webp&w=384&q=75"
+                alt="Forbes">
+            <img src="https://www.dotsquares.com/_next/image?url=%2Fassets%2Fservice-award2.webp&w=384&q=75"
+                alt="Clutch Champion">
+            <img src="https://www.dotsquares.com/_next/image?url=%2Fassets%2Fservice-award3.webp&w=384&q=75"
+                alt="Clutch 1000">
+            <img src="https://www.dotsquares.com/_next/image?url=%2Fassets%2Fservice-award4.webp&w=384&q=75"
+                alt="GoodFirms">
+            <img src="https://www.dotsquares.com/_next/image?url=%2Fassets%2Fservice-award5.webp&w=384&q=75" alt="CMMI">
+            <img src="https://www.dotsquares.com/_next/image?url=%2Fassets%2Fservice-award6.webp&w=384&q=75"
+                alt="Ecommerce Awards">
+        </div>
+
+    </section>
+
+
+    <section class="services-section">
+        <div class="header-p">
+            <span class="subtitle">Our Services</span>
+            <h2>Our High-End IoT Development Services</h2>
+        </div>
+
+        <div class="container">
+            <div class="card">
+                <h3>IoT Consulting</h3>
+                <p>Our IoT consulting experts guide you through developing IoT applications and exploring the IoT
+                    ecosystem. We deliver professional, tailored advice to help you navigate IoT complexities and
+                    maximize the potential of your business.</p>
+
+                <ul class="features">
+                    <li>Strategic IoT Roadmapping</li>
+                    <li>Risk Assessment and Mitigation</li>
+                    <li>Technology Stack Evaluation</li>
+                    <li>Cost-Benefit Analysis</li>
+                </ul>
+
+                <a href="file:///C:/Users/Admin/OneDrive/Desktop/HTML%20WORK/contest%20us%20page.html"
+                    class="arrow-btn">
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>IoT App Development</h3>
+                <p>We offer advanced IoT app development solutions tailored to your business needs. Leveraging the
+                    latest technologies, we ensure your IoT applications are innovative and user-friendly.</p>
+
+                <ul class="features">
+                    <li>Seamless Device Connectivity</li>
+                    <li>Low-Latency Communication</li>
+                    <li>User-Friendly Interfaces</li>
+                    <li>Scalable Cloud Architecture</li>
+                </ul>
+
+                <a href="file:///C:/Users/Admin/OneDrive/Desktop/HTML%20WORK/contest%20us%20page.html"
+                    class="arrow-btn">
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>IoT Dashboards</h3>
+                <p>Our IoT dashboards provide clear, actionable insights to support informed decision-making. Designed
+                    with real-time data and user customization in mind, these dashboards offer detailed analytics and a
+                    user-centric layout.</p>
+
+                <ul class="features">
+                    <li>Real-Time Data Visualization</li>
+                    <li>User Role Management</li>
+                    <li>Data Analytics Integration</li>
+                    <li>Customizable Widgets</li>
+                </ul>
+
+                <a href="file:///C:/Users/Admin/OneDrive/Desktop/HTML%20WORK/contest%20us%20page.html"
+                    class="arrow-btn">
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Hardware Prototyping and Design</h3>
+                <p>We develop and test hardware prototypes to meet the specific needs of your IoT projects. Our
+                    comprehensive approach ensures seamless integration and optimized performance of your hardware
+                    solutions</p>
+
+                <ul class="features">
+                    <li>Prototype Development</li>
+                    <li>Sensor Integration</li>
+                    <li>Firmware Development</li>
+                    <li>Environmental Testing</li>
+                </ul>
+
+                <a href="file:///C:/Users/Admin/OneDrive/Desktop/HTML%20WORK/contest%20us%20page.html"
+                    class="arrow-btn">
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>IoT-Wearable Development</h3>
+                <p>We create robust, scalable mobile apps for IoT-enabled wearables, allowing users to make informed
+                    health and wellness decisions. Our solutions ensure seamless connectivity and a superior user
+                    experience.</p>
+
+                <ul class="features">
+                    <li>Sensor data processin</li>
+                    <li>User-Friendly Apps</li>
+                    <li>Biometric Data Analysis</li>
+                    <li>Enhanced User Experience</li>
+                </ul>
+
+                <a href="file:///C:/Users/Admin/OneDrive/Desktop/HTML%20WORK/contest%20us%20page.html"
+                    class="arrow-btn">
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>IoT Testing and Maintenance</h3>
+                <p>Our quality assurance tools and strategies guarantee bug-free IoT software, along with top-tier
+                    support and maintenance. We offer continuous testing and monitoring to maintain peak performance and
+                    reliability.</p>
+
+                <ul class="features">
+                    <li>Rigorous Functional Testing</li>
+                    <li>Performance Monitoring</li>
+                    <li>Connectivity validation</li>
+                    <li>Ongoing Support & Maintenance</li>
+                </ul>
+
+                <a href="file:///C:/Users/Admin/OneDrive/Desktop/HTML%20WORK/contest%20us%20page.html"
+                    class="arrow-btn">
+                    <span>&rarr;</span>
+                </a>
+            </div>
+    </section>
+
+
+
+    <section class="hero-box">
+
+        <!-- LEFT -->
+        <div class="hero-content">
+            <h1>
+                Embrace the future of convenience with our IoT solutions.
+            </h1>
+
+            <a href="#" class="hero-btn">
+                Connect with our Experts <span>→</span>
+            </a>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="hero-image">
+            <img src="https://www.dotsquares.com/assets/service-images/strip-servicess-iot.webp" alt="IoT Image">
+        </div>
+    </section>
+
+
+    <section class="iot-section">
+
+        <!-- LEFT -->
+        <div class="iot-left">
+            <small>ADVANTAGE OF IOT</small>
+            <h2>What Sets Us Apart in IoT Solutions?</h2>
+            <p class="section-intro">
+                At Dotsquares, we stand out in IoT development services
+                that meet specific business needs and drive innovation
+                across sectors.
+            </p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="iot-right">
+
+            <div class="card1">
+                <div class="icon">📄</div>
+                <h3>Agile Development</h3>
+                <p>
+                    Our agile methodologies ensure quick prototyping,
+                    continuous improvements, and timely project delivery,
+                    adapting seamlessly to changing needs.
+                </p>
+            </div>
+
+            <div class="card1">
+                <div class="icon">🔒</div>
+                <h3>Security-First Approach</h3>
+                <p>
+                    We prioritize robust security protocols and data
+                    protection strategies embedded across all aspects
+                    of the IoT ecosystem.
+                </p>
+            </div>
+
+            <div class="card1">
+                <div class="icon">💡</div>
+                <h3>IoT Platform Expertise</h3>
+                <p>
+                    With proficiency in AWS IoT, Azure IoT, and Google
+                    Cloud IoT, we build scalable IoT solutions.
+                </p>
+            </div>
+
+            <div class="card1">
+                <div class="icon">⚙️</div>
+                <h3>Cross-Industry Experience</h3>
+                <p>
+                    With experience across diverse industries, we
+                    specialize in crafting solutions that address
+                    industry-specific challenges.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="iot-section3">
+        <small>CUSTOM SOLUTION</small>
+        <h2>IoT Innovations for Every Need</h2>
+
+        <div class="iot-grid3">
+
+            <!-- Card 1 -->
+            <div class="iot-card3">
+                <img src="https://www.dotsquares.com/assets/custom-iot1.webp" alt="">
+                <div class="iot-content3">
+                    <h3>Industrial IoT</h3>
+                    <p>
+                        Empower industries with our advanced IoT solutions, featuring machine vision,
+                        collaborative robots, and intuitive HMIs for seamless operations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="iot-card3">
+                <img src="https://www.dotsquares.com/assets/custom-iot2.webp" alt="">
+                <div class="iot-content3">
+                    <h3>Consumer IoT</h3>
+                    <p>
+                        Elevate everyday living with our IoT solutions, integrating smart appliances
+                        and connected devices to enhance convenience in your everyday life.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="iot-card3">
+                <img src="https://www.dotsquares.com/assets/custom-iot3.webp" alt="">
+                <div class="iot-content3">
+                    <h3>Healthcare IoT</h3>
+                    <p>
+                        Enhance well-being with advanced telecare systems, precise vital sign monitors,
+                        smart medication trackers, and comprehensive healthcare analytics.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="iot-card3">
+                <img src="https://www.dotsquares.com/assets/custom-iot4.webp" alt="">
+                <div class="iot-content3">
+                    <h3>Smart Homes</h3>
+                    <p>
+                        Smart homes IoT solutions to automated systems for lighting, security, intelligent home
+                        assistants, and much more to enhance comfort and efficiency.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="iot-card3">
+                <img src="https://www.dotsquares.com/assets/custom-iot5.webp" alt="">
+                <div class="iot-content3">
+                    <h3>Wearables</h3>
+                    <p>
+                        Stay connected with our IoT solutions for smart wearables to blend style with advanced
+                        functionality.
+                    </p>
+                </div>
+            </div>
+
+            <section class="hero2">
+                <span></span>
+                <h1>
+                    Ready To Experience<br>
+                    The Future Of IoT?
+                </h1>
+                <button>Contact our experts</button>
+            </section>
+        </div>
+    </section>
+
+    <section class="tech-section">
+
+        <small>OTHER TECHNOLOGIES WE WORK ON</small>
+        <h1>Tailored Technologies to Conquer Your Development Challenges</h1>
+        <p>Harness the power of our advanced technologies to elevate user interaction and drive engagement.</p>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="frontend">Frontend</button>
+            <button class="tab-btn" data-tab="backend">Backend</button>
+            <button class="tab-btn" data-tab="mobile">Mobile</button>
+            <button class="tab-btn" data-tab="database">Database</button>
+            <button class="tab-btn" data-tab="cloud">Cloud</button>
+            <button class="tab-btn" data-tab="devops">DevOps</button>
+            <button class="tab-btn" data-tab="ecommerce">Ecommerce</button>
+            <button class="tab-btn" data-tab="crm">CRM</button>
+            <button class="tab-btn" data-tab="cms">CMS</button>
+        </div>
+
+        <!-- Tech Content -->
+        <div class="tech-content active" id="frontend">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech1.webp">Angular</div>
+            <div class="tech-box"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg">React
+            </div>
+            <div class="tech-box"><img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Vue.js_Logo_2.svg">Vue
+            </div>
+            <div class="tech-box"><img
+                    src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png">JavaScript</div>
+            <div class="tech-box"><img
+                    src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg">CSS3</div>
+            <div class="tech-box"><img
+                    src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg">HTML5</div>
+        </div>
+
+        <div class="tech-content" id="backend">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech57.webp">Node.js</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech53.webp">PHP</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech56.webp">Java</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech55.webp">Python</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech54.webp">Ruby</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech52.webp">Dot NET</div>
+        </div>
+
+        <div class="tech-content" id="mobile">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech45.webp">Android</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech46.webp">iOS</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech48.webp">Flutter</div>
+            <div class="tech-box"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg">React
+                Native</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech47.webp">Swit</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech49.webp">Lonic</div>
+        </div>
+
+        <div class="tech-content" id="database">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech8.webp">MySQL</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech9.webp">PostgreSQL
+            </div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech10.webp">MongoDB</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech12.webp">Firebase</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech11.webp">Sqlite</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech15.webp">Shopify</div>
+        </div>
+
+        <div class="tech-content" id="cloud">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech42.webp">AWS</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech45.webp">Android</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech43.webp">Google Cloud
+            </div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech49.webp">Lonic</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech48.webp">Flutter</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech46.webp">iso</div>
+        </div>
+
+        <div class="tech-content" id="devops">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech38.webp">Docker</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech39.webp">Kubernetes
+            </div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech37.webp">azure Decops
+            </div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech36.webp">Jenkins</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech40.webp">Devops</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech41.webp">Gradle</div>
+        </div>
+
+        <div class="tech-content" id="ecommerce">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech57.webp">Node.js</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech53.webp">PHP</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech56.webp">Java</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech55.webp">Python</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech54.webp">Ruby</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech52.webp">Dot NET</div>
+        </div>
+
+        <div class="tech-content" id="crm">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech32.webp">Salesforce
+            </div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech34.webp">HubSpot</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech35.webp">Zoho</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech33.webp">Sugar CRM
+            </div>
+        </div>
+
+        <div class="tech-content" id="cms">
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech25.webp">WordPress
+            </div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech24.webp">Drupal</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech26.webp">Joomla</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech29.webp">DNN</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech30.webp">Craft</div>
+            <div class="tech-box"><img src="https://www.dotsquares.com/assets/service-images/tech28.webp">Umbraco</div>
+        </div>
+
+    </section>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tech-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+
+
+    <section class="hero3">
+
+        <div class="hero-left3">
+            <h1>
+                Unleash the Power of IoT—<br>
+                <span>Discover What's Possible</span>
+            </h1>
+            <button>Talk to Our Experts</button>
+        </div>
+
+        <div class="hero-right3">
+            <!-- IMAGE PATH CHANGE KAR SAKTE HO -->
+            <img src="https://www.dotsquares.com/assets/service-strip-2.webp" alt="Dashboard Image">
+        </div>
+
+        <div class="line l13"></div>
+        <div class="line l23"></div>
+        <div class="line l33"></div>
+    </section>
+
+
+    <section class="achievements-section">
+        <h5>ACHIEVEMENTS</h5>
+        <h2>Leading Technology Partners and Achievements</h2>
+        <p>
+            With a history of excellence and innovation, we've been honored with several significant awards and
+            partnered with leading technologies.
+        </p>
+
+        <div class="logos-grid">
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/award_2.webp" alt="Microsoft">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/award_3.webp" alt="Adobe">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/Micro.webp" alt="Google">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead2.webp" alt="Shopify">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead3.webp" alt="HubSpot">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead4.webp" alt="AWS">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/award_1.webp" alt="Salesforce">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-award6.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead5.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead6.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead7.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead8.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead9.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead10.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead11.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead12.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead12.webp" alt="Zoho">
+            </div>
+            <div class="logo-box">
+                <img src="https://www.dotsquares.com/assets/service-images/lead13.webp" alt="Zoho">
+            </div>
+        </div>
+    </section>
+
+
+
+
+    
+
+       <!-- main footer -->
+   <footer class="ds-footer">
+
+  <!-- NEWSLETTER -->
+  <div class="ds-newsletter">
+    <div class="ds-left">
+      <h2>Get insights from<br>the experts</h2>
+    </div>
+
+    <div class="ds-subscribe">
+      <input type="email" id="emailInput" placeholder="Enter your mail id" required>
+      <button type="button" id="subscribeBtn">Subscribe ✉</button>
+    </div>
+    <p id="msg" class="sub-msg"></p>
+
+
+      <label class="ds-checkbox">
+        <input type="checkbox" style="width: 17px; height: 17px;">
+        I agree to receive promotional emails.
+        <a href="#">Privacy Policy</a>
+      </label>
+    </div>
+  </div>
+
+  <div class="ds-divider"></div>
+
+  <!-- OFFICES -->
+  <div class="ds-grid">
+
+    <div class="ds-office">
+      <span>support@infinoappdevelopment.com</span>
+    </div>
+
+    
+
+    <div class="ds-india">
+      <h2>PRATAP NAGAR, JAIPUR</h2>
+      <p>Rajasthan , INDIA</p>
+      <span>+91 76900 44222</span>
+      <h4>Job & Internship</h4>
+      
+    </div>
+
+  </div>
+
+
+<!-- BOTTOM FOOTER -->
+<div class="site-footer">
+
+  <div class="footer-top">
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-x-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="footer-content">
+
+    <div class="footer-left">
+      <div class="footer-links">
+        <a href="#">Terms</a> |
+        <a href="#">Privacy</a> |
+        <a href="#">Conditions</a>
+      </div>
+
+      <p>Registered in England & Wales No.: 04381390</p>
+      <p>Dotsquares® is a registered trademark.</p>
+    </div>
+
+    <div class="footer-right">
+      <img src="https://via.placeholder.com/120x60?text=ISO" alt="">
+      <img src="https://via.placeholder.com/120x60?text=Secure" alt="">
+    </div>
+
+  </div>
+</div>
+</footer>
+</body>
+
+</html>
